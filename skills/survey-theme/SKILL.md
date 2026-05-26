@@ -40,7 +40,7 @@ Use this structure (loosely adapted from Dr. Claw's deep-research pattern):
 
 ```markdown
 # Survey: <theme title>
-*Compass · survey-theme · <YYYY-MM-DD>*
+*FundaPod · survey-theme · <YYYY-MM-DD>*
 
 ## Executive summary
 2–4 sentences answering: where is the theme today, what's the consensus,

@@ -1,8 +1,8 @@
 """Persona packs — bundles of (skills + workflows + voice + defaults).
 
 A pack is a JSON manifest under ``packs/<id>.json`` that describes a
-famous-PM persona Compass can hire as an analyst. When the PM hires
-Buffett, Compass creates an ``Analyst`` record pre-filled from
+famous-PM persona FundaPod can hire as an analyst. When the PM hires
+Buffett, FundaPod creates an ``Analyst`` record pre-filled from
 ``packs/buffett.json`` — sector hint, voice (→ persona), skill toolkit
 (``analyst.skills``), default workflow (``analyst.default_template``),
 and the list of pack workflows the chat surface renders as chips.

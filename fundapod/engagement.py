@@ -1,6 +1,6 @@
 """Engagement — a per-analyst, per-ticker unit of research work.
 
-An engagement is a directory on disk that holds everything Compass produces
+An engagement is a directory on disk that holds everything FundaPod produces
 for one analyst × one ticker: the coverage brief, the task list, and every
 artifact a skill writes (filings, snapshots, analyses, memos). The layout
 matches the paths the React UI already renders for the slice-16 mock

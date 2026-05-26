@@ -877,7 +877,7 @@ def _deep_dive(engagement: Engagement) -> list[Task]:
 # Buffett pack — three workflows backed by the single ``buffett`` skill
 # ---------------------------------------------------------------------------
 #
-# All three templates ingest+analyze using Compass's stock skills, then
+# All three templates ingest+analyze using FundaPod's stock skills, then
 # replace the 5-section-drafts+assemble compose phase with one
 # ``compose-buffett`` task. The buffett SKILL.md body internally branches
 # on ``params.path``: ``B`` = Path B full deep analysis (default),

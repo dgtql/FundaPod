@@ -1,4 +1,4 @@
-"""Compass CLI — analyst engagements driven by skills.
+"""FundaPod CLI — analyst engagements driven by skills.
 
 Slice-18 rewrite. The old ask/fetch/summarize/research/evidence command
 set is gone; the new surface is built around engagements:
@@ -49,7 +49,7 @@ load_dotenv()
 
 app = typer.Typer(
     name="fundapod",
-    help="Compass — your AI analyst team.",
+    help="FundaPod — your AI analyst team.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -72,7 +72,7 @@ def _root(
         is_eager=True,
     ),
 ) -> None:
-    """Compass — your AI analyst team."""
+    """FundaPod — your AI analyst team."""
 
 
 # ---------------------------------------------------------------------------
@@ -439,10 +439,10 @@ def serve(
     port: int = typer.Option(8001, "--port", "-p"),
     reload: bool = typer.Option(False, "--reload"),
 ) -> None:
-    """Start the Compass FastAPI app (the React UI talks to this in slice 19)."""
+    """Start the FundaPod FastAPI app (the React UI talks to this in slice 19)."""
     import uvicorn
 
-    typer.echo(f"Compass API starting at http://{host}:{port}")
+    typer.echo(f"FundaPod API starting at http://{host}:{port}")
     uvicorn.run("fundapod.api:app", host=host, port=port, reload=reload)
 
 

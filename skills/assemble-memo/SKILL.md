@@ -46,7 +46,7 @@ The header is:
 
 ```markdown
 # <Company name> (<TICKER>) — <memo type, title case>
-*Compass · <YYYY-MM-DD>*
+*FundaPod · <YYYY-MM-DD>*
 
 ```
 

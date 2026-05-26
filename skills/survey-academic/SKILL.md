@@ -63,7 +63,7 @@ branch on which survey ran:
 
 ```markdown
 # Survey: <theme title>
-*Compass · survey-academic · <YYYY-MM-DD>*
+*FundaPod · survey-academic · <YYYY-MM-DD>*
 
 ## Executive summary
 2–4 sentences answering: what does the academic literature say about

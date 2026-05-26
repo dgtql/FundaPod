@@ -50,7 +50,7 @@ The file structure:
 
 ```markdown
 # Research: <verbatim query>
-*Compass · web-research · <YYYY-MM-DD>*
+*FundaPod · web-research · <YYYY-MM-DD>*
 
 ## Summary
 2–4 sentences answering the query, cited.

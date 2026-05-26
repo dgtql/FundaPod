@@ -15,7 +15,7 @@ filings?) and emits a task list grouped by the five phases — Setup,
 Ingest, Analyze, Compose, Maintain.
 
 The task list is saved as `.pipeline/tasks.json` and consumed by the
-dispatcher (`compass.dispatcher`), which walks the tasks in dependency
+dispatcher (`fundapod.dispatcher`), which walks the tasks in dependency
 order and invokes the right skill for each.
 
 ## When to use
@@ -30,7 +30,7 @@ order and invokes the right skill for each.
 
 Two entry points:
 
-1. **Programmatic** (preferred for CLI): call `compass.planner.plan(engagement, template_name)`. It returns a `list[Task]` you save with `engagement.save_tasks(...)`.
+1. **Programmatic** (preferred for CLI): call `fundapod.planner.plan(engagement, template_name)`. It returns a `list[Task]` you save with `engagement.save_tasks(...)`.
 2. **As a dispatched task**: include a task with `skill: plan-research`
    and `params: {template: "...", user_ask: "..."}`. The task's `run.py`
    does the same thing.

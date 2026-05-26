@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Compass: Tu equipo de analistas con IA</h1>
+  <h1>FundaPod: Tu equipo de analistas con IA</h1>
   <p><strong>Investigación de nivel analista a la velocidad y el coste de la IA.</strong></p>
 </div>
 
@@ -33,12 +33,12 @@
 
 ## Visión general
 
-Compass es un workbench de investigación para gestores de cartera. Tú **contratas analistas** — genéricos o packs de personas como Warren Buffett, Charlie Munger y Ray Dalio —, les asignas tickers y les pides que escriban lo que haría un analista del buy-side: pitch memos, reacciones a resultados, actualizaciones de mantenimiento y exploraciones libres de temas. Cada afirmación cita una fuente primaria que puedes abrir.
+FundaPod es un workbench de investigación para gestores de cartera. Tú **contratas analistas** — genéricos o packs de personas como Warren Buffett, Charlie Munger y Ray Dalio —, les asignas tickers y les pides que escriban lo que haría un analista del buy-side: pitch memos, reacciones a resultados, actualizaciones de mantenimiento y exploraciones libres de temas. Cada afirmación cita una fuente primaria que puedes abrir.
 
 El workbench es la superficie: una UI en el navegador donde los chats, los árboles de cobertura, los memos y un grafo de conocimiento en vivo conviven uno al lado del otro. Todo lo que produce un analista es un archivo de texto en disco: lo abres en tu editor, lo buscas con grep, lo versionas, lo compartes. No hay base de datos oculta.
 
 <p align="center">
-  <img src="assets/interface_main.PNG" alt="Interfaz principal de Compass" width="1000">
+  <img src="assets/interface_main.PNG" alt="Interfaz principal de FundaPod" width="1000">
 </p>
 
 ## Destacados
@@ -119,14 +119,14 @@ Las investigaciones temáticas (ideas de trading abiertas vía el master chat) a
 ### Requisitos previos
 
 - **Python 3.10+**
-- Una suscripción a **[Claude Code](https://claude.com/claude-code)** — Compass se autentica a través del OAuth de Claude Code, así que no hay API key separada que gestionar.
+- Una suscripción a **[Claude Code](https://claude.com/claude-code)** — FundaPod se autentica a través del OAuth de Claude Code, así que no hay API key separada que gestionar.
 - **Node.js** *no* es necesario — la UI web está pre-compilada y va con el paquete.
 
 ### Instalación
 
 ```bash
-git clone https://github.com/<your-username>/compass
-cd compass
+git clone https://github.com/<your-username>/fundapod
+cd fundapod
 pip install -e .
 ```
 
@@ -137,7 +137,7 @@ npm install -g @anthropic-ai/claude-code
 claude /login
 ```
 
-Sigue el prompt de OAuth. Compass recoge las credenciales automáticamente.
+Sigue el prompt de OAuth. FundaPod recoge las credenciales automáticamente.
 
 ### Identifícate ante SEC EDGAR
 
@@ -151,7 +151,7 @@ COMPASS_SEC_USER_EMAIL=tu@example.com
 ### Arranca el workbench
 
 ```bash
-compass serve
+fundapod serve
 ```
 
 Abre [http://127.0.0.1:8001](http://127.0.0.1:8001) en tu navegador. Desde ahí puedes contratar analistas, montar una watchlist y lanzar investigaciones sin volver a tocar la terminal.
@@ -162,12 +162,12 @@ Abre [http://127.0.0.1:8001](http://127.0.0.1:8001) en tu navegador. Desde ahí 
 Algunos comandos útiles si prefieres conducir todo desde la terminal:
 
 ```bash
-compass templates                  # lista los workflows de memo disponibles
-compass plan NVDA pitch-memo       # planifica una investigación (genera tasks.json)
-compass run NVDA pitch-memo        # planifica + ejecuta end-to-end
-compass status NVDA                # muestra el brief y el estado por tarea
-compass engagements                # lista las investigaciones materializadas
-compass universe --sector Technology   # navega el catálogo de tickers de EE. UU.
+fundapod templates                  # lista los workflows de memo disponibles
+fundapod plan NVDA pitch-memo       # planifica una investigación (genera tasks.json)
+fundapod run NVDA pitch-memo        # planifica + ejecuta end-to-end
+fundapod status NVDA                # muestra el brief y el estado por tarea
+fundapod engagements                # lista las investigaciones materializadas
+fundapod universe --sector Technology   # navega el catálogo de tickers de EE. UU.
 ```
 
 </details>
@@ -182,7 +182,7 @@ compass universe --sector Technology   # navega el catálogo de tickers de EE. U
 
 ## Packs de personas
 
-Compass viene con tres packs de personas de inversores listos para contratar:
+FundaPod viene con tres packs de personas de inversores listos para contratar:
 
 | | Persona | Estilo | Lente integrado |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Compass viene con tres packs de personas de inversores listos para contratar:
 | 🟧 | **Charlie Munger** | Latticework de modelos mentales, inversión | Checklist multidisciplinario, "¿qué haría que esto fuera una idea terrible?" |
 | 🟪 | **Ray Dalio** | Macro, basado en principios, consciente del régimen | Ciclos grandes, dinámica de deuda, cambios de régimen |
 
-También puedes destilar una nueva persona desde la página de Wikipedia de una figura pública — Compass usa la skill de Buffett incluida como plantilla y le pide a Claude que escriba el resto. Trátalo como punto de partida y luego refina a mano.
+También puedes destilar una nueva persona desde la página de Wikipedia de una figura pública — FundaPod usa la skill de Buffett incluida como plantilla y le pide a Claude que escriba el resto. Trátalo como punto de partida y luego refina a mano.
 
 ## Licencia
 
@@ -198,7 +198,7 @@ También puedes destilar una nueva persona desde la página de Wikipedia de una 
 
 ## Soporte y feedback
 
-Compass está en desarrollo activo. El workflow core — contratar, watchlist, pitch memo, reacción a resultados, exploración temática — funciona end-to-end. Espera rugosidades, especialmente en nombres no-US y fuentes de datos esotéricas.
+FundaPod está en desarrollo activo. El workflow core — contratar, watchlist, pitch memo, reacción a resultados, exploración temática — funciona end-to-end. Espera rugosidades, especialmente en nombres no-US y fuentes de datos esotéricas.
 
 - 🐛 **¿Encontraste un bug?** Abre un issue en GitHub.
 - 💡 **¿Tienes una idea o un workflow que te gustaría ver?** Abre una discussion — el feedback marca la roadmap.

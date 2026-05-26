@@ -1,7 +1,7 @@
-# Compass Skills
+# FundaPod Skills
 
 This directory holds the markdown skill playbooks the agent reads on demand.
-Skills are the unit of business logic in Compass — each one is a folder with a
+Skills are the unit of business logic in FundaPod — each one is a folder with a
 `SKILL.md` (and optional `references/`) that tells the agent how to perform a
 specific task.
 
@@ -27,7 +27,7 @@ instructs the agent to consult `.claude/skills/` and read the relevant
 
 Production skills:
 
-- **`pitch-memo`** *(Slice 6, lite invocation)* — produces an analyst pitch memo on a covered ticker. `compass.agent.research()` loads this skill by filename convention and embeds the SKILL.md body inline in the prompt. Outputs a structured Markdown memo at `data/tickers/<TICKER>/memos/pitch/<YYYY-MM-DD>.md` with `[ev#N]` citations into the evidence ledger. When agent-autonomous skill discovery lands, this folder slots in unchanged.
+- **`pitch-memo`** *(Slice 6, lite invocation)* — produces an analyst pitch memo on a covered ticker. `fundapod.agent.research()` loads this skill by filename convention and embeds the SKILL.md body inline in the prompt. Outputs a structured Markdown memo at `data/tickers/<TICKER>/memos/pitch/<YYYY-MM-DD>.md` with `[ev#N]` citations into the evidence ledger. When agent-autonomous skill discovery lands, this folder slots in unchanged.
 
 The first attempt — `parse-edgar-filing` for HTML preprocessing — was retired in Slice 2.5 when we adopted [edgartools](https://github.com/dgunning/edgartools) (Anthropic-blessed) for both filing fetch and Markdown conversion. The skill folder became redundant because edgartools' `Filing.markdown()` already produces the clean output the skill was reaching for. See the Slice 2.5 / 3.5 notes in the [design doc](../docs/design/README.md) for full context.
 
@@ -49,7 +49,7 @@ Planned (to be authored — placeholder list, will evolve):
 
 The `_reference/` directory holds skill files from the Dr. Claw research-assistant
 codebase. They are kept here as **shape and pattern inspiration** for the
-Compass-native skills we'll author. They are **not loaded by the agent**: the
+FundaPod-native skills we'll author. They are **not loaded by the agent**: the
 leading underscore signals that and they're excluded from the symlink step at
 workspace materialization.
 

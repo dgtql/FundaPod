@@ -1,7 +1,7 @@
 """Yahoo ingestion smoke test (slice 18 refresh).
 
 Network-skip when offline. yfinance is a moving target — failures here
-usually mean upstream changed, not that Compass broke.
+usually mean upstream changed, not that FundaPod broke.
 """
 
 from __future__ import annotations

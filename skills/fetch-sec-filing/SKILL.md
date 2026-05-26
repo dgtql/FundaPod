@@ -14,7 +14,7 @@ produces:
 
 ## What this skill does
 
-Wraps `compass.ingest.edgar.EdgarSource` to fetch the most recent N
+Wraps `fundapod.ingest.edgar.EdgarSource` to fetch the most recent N
 filings of a given form type for the engagement's ticker, writing both
 the markdown rendering (`primary.md`) and a `metadata.json` per filing.
 

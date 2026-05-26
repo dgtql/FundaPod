@@ -18,14 +18,14 @@ name's plain-text extract, and writes the result as Markdown under the
 engagement's `corpus/overview/` directory.
 
 This is the cheapest path to a substantive business narrative — without
-it, EU-listed tickers (where Compass has no SEC filings) leave the
+it, EU-listed tickers (where FundaPod has no SEC filings) leave the
 compose agent reasoning from a Yahoo snapshot alone.
 
 ## When to use
 
 * Any pitch / earnings / deep-dive engagement that wants a written
   company narrative beyond price + headlines.
-* Especially **EU-listed names**: Compass has no SEC analog for Oslo /
+* Especially **EU-listed names**: FundaPod has no SEC analog for Oslo /
   London / Paris filings yet — Wikipedia fills the substance gap.
 * Once-per-engagement is enough — the page changes slowly. Re-running
   on the same day overwrites the file.

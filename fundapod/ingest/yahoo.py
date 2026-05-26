@@ -167,7 +167,7 @@ def _render_snapshot(
     lines: list[str] = []
     name = info.get("longName") or info.get("shortName") or ticker
     lines.append(f"# {name} ({ticker}) — Yahoo Finance Snapshot")
-    lines.append(f"*Compass · {as_of}*")
+    lines.append(f"*FundaPod · {as_of}*")
     lines.append("")
 
     # --- Price ---------------------------------------------------------------

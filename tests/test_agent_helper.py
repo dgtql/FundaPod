@@ -1,7 +1,7 @@
 """Universal agent-skill runner — `needs:` resolution, output path, prompt shape.
 
 These tests don't touch the Claude SDK. They exercise the deterministic
-plumbing the runner uses to bridge a SKILL.md-only skill to a Compass
+plumbing the runner uses to bridge a SKILL.md-only skill to a FundaPod
 engagement: which artifacts get surfaced, where the agent writes, what
 the assembled user prompt looks like.
 """

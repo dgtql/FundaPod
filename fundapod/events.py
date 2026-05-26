@@ -3,7 +3,7 @@
 Mirrors the WebSocket pattern from
 ``background/code_analysis_want_to_use/16-task-tracker-ui-design.md``
 but uses SSE (one-way is what we need) and an in-process Python queue
-since Compass is single-user / single-process for v1.
+since FundaPod is single-user / single-process for v1.
 
 Producers (dispatcher, manual mutation endpoints) call :func:`publish`
 after mutating engagement state. Consumers (SSE endpoint, in-process

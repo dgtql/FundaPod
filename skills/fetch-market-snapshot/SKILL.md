@@ -12,7 +12,7 @@ produces:
 
 ## What this skill does
 
-Wraps `compass.ingest.yahoo.YahooSource` to render a Markdown snapshot of
+Wraps `fundapod.ingest.yahoo.YahooSource` to render a Markdown snapshot of
 the ticker's current market state. One file per day under the
 engagement's `corpus/snapshots/yahoo/` directory; re-running on the same
 day overwrites today's file.

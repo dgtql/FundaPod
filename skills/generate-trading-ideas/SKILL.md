@@ -37,7 +37,7 @@ Write to the absolute path the prompt provides — typically
 
 ```markdown
 # Trading ideas — <theme title>
-*Compass · generate-trading-ideas · <YYYY-MM-DD>*
+*FundaPod · generate-trading-ideas · <YYYY-MM-DD>*
 
 ## Theme framing
 (2–3 sentences distilled from theme.json's `framing`. State the question

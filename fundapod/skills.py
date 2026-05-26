@@ -112,7 +112,7 @@ def load_skill(slug: str) -> SkillSpec:
 
     Inference at load time keeps externally-authored skills (Anthropic-style
     ``SKILL.md`` + ``references/`` with no ``scripts/run.py``) droppable
-    into ``skills/<slug>/`` with no Compass-side wrapper:
+    into ``skills/<slug>/`` with no FundaPod-side wrapper:
 
     - ``runner`` defaults to ``agent`` when no ``scripts/run.py`` exists.
     - ``allowed-tools`` defaults to ``["Read"]`` for agent skills (every

@@ -60,7 +60,7 @@ async def run(
 # Header line to write
 
     # {company} ({engagement.ticker}) — {title}
-    *Compass · <today's date in YYYY-MM-DD>*
+    *FundaPod · <today's date in YYYY-MM-DD>*
 
 (Use the actual UTC date for today.)
 

@@ -82,7 +82,7 @@ from fundapod.chats import (
 
 load_dotenv()
 
-app = FastAPI(title="Compass API", version="0.19.0")
+app = FastAPI(title="FundaPod API", version="0.19.0")
 
 _STATIC_DIR = Path(__file__).parent / "static"
 _SPECS_DIR = Path(__file__).resolve().parent.parent / "specs" / "data"
@@ -2014,7 +2014,7 @@ def _scan_artifacts(engagement: Engagement) -> list[dict]:
 
 @app.get("/api/data-sources")
 def get_data_sources() -> dict:
-    """List every data category Compass knows how to fetch.
+    """List every data category FundaPod knows how to fetch.
 
     Derived from skill frontmatter — any SKILL.md with a ``produces:``
     block contributes one entry. Adding a new fetch skill via the upload

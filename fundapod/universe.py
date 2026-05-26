@@ -355,7 +355,7 @@ def fetch_sec_tickers(*, user_agent: str | None = None, timeout: float = 30.0) -
 
     name = os.environ.get("FUNDAPOD_SEC_USER_NAME")
     email = os.environ.get("FUNDAPOD_SEC_USER_EMAIL")
-    ua = user_agent or (f"{name} {email}" if name and email else "Compass research")
+    ua = user_agent or (f"{name} {email}" if name and email else "FundaPod research")
 
     response = requests.get(
         SEC_TICKERS_URL,

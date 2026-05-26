@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Compass：您的 AI 分析师团队</h1>
+  <h1>FundaPod：您的 AI 分析师团队</h1>
   <p><strong>以 AI 的速度和成本，获得分析师水准的研究。</strong></p>
 </div>
 
@@ -33,12 +33,12 @@
 
 ## 概览
 
-Compass 是为投资组合经理（PM）打造的研究工作台。您可以**雇佣分析师** —— 通用分析师，或者沃伦·巴菲特、查理·芒格、瑞·达利欧等投资人格包 —— 给他们指派股票代码，让他们做买方分析师的日常工作：推介备忘录、财报点评、维护更新，以及开放式的主题探索。每一个论断都附带可点击的原始资料引用。
+FundaPod 是为投资组合经理（PM）打造的研究工作台。您可以**雇佣分析师** —— 通用分析师，或者沃伦·巴菲特、查理·芒格、瑞·达利欧等投资人格包 —— 给他们指派股票代码，让他们做买方分析师的日常工作：推介备忘录、财报点评、维护更新，以及开放式的主题探索。每一个论断都附带可点击的原始资料引用。
 
 工作台是您的主界面 —— 一个浏览器 UI，聊天、覆盖股票、备忘录和实时知识图谱并排排列。每一份分析师的产出都是磁盘上的纯文本文件：可以用编辑器打开、grep 检索、版本控制、分享。没有隐藏的数据库。
 
 <p align="center">
-  <img src="assets/interface_main.PNG" alt="Compass 主界面" width="1000">
+  <img src="assets/interface_main.PNG" alt="FundaPod 主界面" width="1000">
 </p>
 
 ## 核心特性
@@ -119,14 +119,14 @@ Compass 是为投资组合经理（PM）打造的研究工作台。您可以**�
 ### 前置条件
 
 - **Python 3.10+**
-- 一个 **[Claude Code](https://claude.com/claude-code) 订阅** —— Compass 通过 Claude Code 的 OAuth 进行认证，无需单独管理 API 密钥。
+- 一个 **[Claude Code](https://claude.com/claude-code) 订阅** —— FundaPod 通过 Claude Code 的 OAuth 进行认证，无需单独管理 API 密钥。
 - **无需 Node.js** —— Web UI 已预编译并随包发布。
 
 ### 安装
 
 ```bash
-git clone https://github.com/<your-username>/compass
-cd compass
+git clone https://github.com/<your-username>/fundapod
+cd fundapod
 pip install -e .
 ```
 
@@ -137,7 +137,7 @@ npm install -g @anthropic-ai/claude-code
 claude /login
 ```
 
-按 OAuth 提示操作。Compass 会自动读取凭据。
+按 OAuth 提示操作。FundaPod 会自动读取凭据。
 
 ### 向 SEC EDGAR 表明身份
 
@@ -151,7 +151,7 @@ COMPASS_SEC_USER_EMAIL=you@example.com
 ### 启动工作台
 
 ```bash
-compass serve
+fundapod serve
 ```
 
 在浏览器中打开 [http://127.0.0.1:8001](http://127.0.0.1:8001)。从这里开始，您可以雇佣分析师、构建关注列表、运行项目，全部无需再回到终端。
@@ -162,12 +162,12 @@ compass serve
 如果您想从终端驱动一切，可以使用以下命令：
 
 ```bash
-compass templates                  # 列出可用的备忘录工作流
-compass plan NVDA pitch-memo       # 规划一个项目（生成 tasks.json）
-compass run NVDA pitch-memo        # 规划 + 端到端执行
-compass status NVDA                # 查看简报与各任务状态
-compass engagements                # 列出已落地的项目
-compass universe --sector Technology   # 浏览美股行业目录
+fundapod templates                  # 列出可用的备忘录工作流
+fundapod plan NVDA pitch-memo       # 规划一个项目（生成 tasks.json）
+fundapod run NVDA pitch-memo        # 规划 + 端到端执行
+fundapod status NVDA                # 查看简报与各任务状态
+fundapod engagements                # 列出已落地的项目
+fundapod universe --sector Technology   # 浏览美股行业目录
 ```
 
 </details>
@@ -182,7 +182,7 @@ compass universe --sector Technology   # 浏览美股行业目录
 
 ## 人物包
 
-Compass 内置三个可立即雇佣的投资人物包：
+FundaPod 内置三个可立即雇佣的投资人物包：
 
 | | 人物 | 风格 | 内置视角 |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Compass 内置三个可立即雇佣的投资人物包：
 | 🟧 | **查理·芒格** | 多元思维模型的栅格、反向思考 | 多学科清单、"什么会让这件事变成糟糕的主意？" |
 | 🟪 | **瑞·达利欧** | 宏观、原则驱动、范式感知 | 大周期、债务动态、范式切换 |
 
-您也可以从一位公众人物的 Wikipedia 页面蒸馏一个新人物 —— Compass 会以内置的巴菲特技能作为模板，让 Claude 写出剩下的内容。把输出视作起点，之后亲手打磨。
+您也可以从一位公众人物的 Wikipedia 页面蒸馏一个新人物 —— FundaPod 会以内置的巴菲特技能作为模板，让 Claude 写出剩下的内容。把输出视作起点，之后亲手打磨。
 
 ## 许可证
 
@@ -198,7 +198,7 @@ Compass 内置三个可立即雇佣的投资人物包：
 
 ## 支持与反馈
 
-Compass 仍在积极开发中。核心工作流 —— 雇佣、关注列表、推介备忘录、财报点评、主题探索 —— 已端到端可用。某些边角情况可能仍不完善，特别是非美股票和小众数据源。
+FundaPod 仍在积极开发中。核心工作流 —— 雇佣、关注列表、推介备忘录、财报点评、主题探索 —— 已端到端可用。某些边角情况可能仍不完善，特别是非美股票和小众数据源。
 
 - 🐛 **发现了 bug？** 在 GitHub 上提交 issue。
 - 💡 **有想法或希望某个工作流被实现？** 发起一个 discussion —— 您的反馈会影响产品路线图。

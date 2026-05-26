@@ -216,7 +216,7 @@ def _run_skill_sync(
 # Category → engagement-relative glob patterns. Each name in a skill's
 # ``needs:`` resolves through this table; unknown categories resolve to an
 # empty file list so the dispatcher doesn't blow up when a SKILL.md
-# references a category we haven't taught Compass about yet.
+# references a category we haven't taught FundaPod about yet.
 _CATEGORY_GLOBS: dict[str, list[str]] = {
     "brief":          [".pipeline/docs/coverage_brief.json"],
     "tasks":          [".pipeline/tasks.json"],

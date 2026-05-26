@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Compass: Your AI Analyst Team</h1>
+  <h1>FundaPod: Your AI Analyst Team</h1>
   <p><strong>Analyst-grade research at AI speed and cost.</strong></p>
 </div>
 
@@ -33,12 +33,12 @@
 
 ## Overview
 
-Compass is a research workbench for portfolio managers. You **hire analysts** — generic, or persona packs like Warren Buffett, Charlie Munger, and Ray Dalio — assign them tickers, and ask them to write the work a buy-side analyst would: pitch memos, earnings reactions, maintenance updates, and free-form theme explorations. Every claim cites a primary source you can click into.
+FundaPod is a research workbench for portfolio managers. You **hire analysts** — generic, or persona packs like Warren Buffett, Charlie Munger, and Ray Dalio — assign them tickers, and ask them to write the work a buy-side analyst would: pitch memos, earnings reactions, maintenance updates, and free-form theme explorations. Every claim cites a primary source you can click into.
 
 The workbench is the surface — a browser UI where chats, coverage trees, memos, and a live knowledge graph sit side by side. Everything an analyst produces is a plain file on disk: open it in your editor, grep it, version it, share it. There's no hidden database.
 
 <p align="center">
-  <img src="assets/interface_main.PNG" alt="Compass main interface" width="1000">
+  <img src="assets/interface_main.PNG" alt="FundaPod main interface" width="1000">
 </p>
 
 ## Highlights
@@ -119,14 +119,14 @@ Theme engagements (free-form trading ideas through the master chat) land under a
 ### Prerequisites
 
 - **Python 3.10+**
-- A **[Claude Code](https://claude.com/claude-code) subscription** — Compass authenticates through Claude Code's OAuth, so there's no separate API key to manage.
+- A **[Claude Code](https://claude.com/claude-code) subscription** — FundaPod authenticates through Claude Code's OAuth, so there's no separate API key to manage.
 - **Node.js** is *not* required — the web UI is pre-built and shipped with the package.
 
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/compass
-cd compass
+git clone https://github.com/<your-username>/fundapod
+cd fundapod
 pip install -e .
 ```
 
@@ -137,7 +137,7 @@ npm install -g @anthropic-ai/claude-code
 claude /login
 ```
 
-Follow the OAuth prompt. Compass picks up the credentials automatically.
+Follow the OAuth prompt. FundaPod picks up the credentials automatically.
 
 ### Identify yourself to SEC EDGAR
 
@@ -151,7 +151,7 @@ COMPASS_SEC_USER_EMAIL=you@example.com
 ### Start the workbench
 
 ```bash
-compass serve
+fundapod serve
 ```
 
 Open [http://127.0.0.1:8001](http://127.0.0.1:8001) in your browser. From here you can hire analysts, build a watchlist, and run engagements without touching the terminal again.
@@ -162,12 +162,12 @@ Open [http://127.0.0.1:8001](http://127.0.0.1:8001) in your browser. From here y
 A few useful commands if you'd rather drive things from the terminal:
 
 ```bash
-compass templates                  # list available memo workflows
-compass plan NVDA pitch-memo       # plan an engagement (stamp out tasks.json)
-compass run NVDA pitch-memo        # plan + execute end-to-end
-compass status NVDA                # see brief + per-task status
-compass engagements                # list materialized engagements
-compass universe --sector Technology   # browse the US ticker catalogue
+fundapod templates                  # list available memo workflows
+fundapod plan NVDA pitch-memo       # plan an engagement (stamp out tasks.json)
+fundapod run NVDA pitch-memo        # plan + execute end-to-end
+fundapod status NVDA                # see brief + per-task status
+fundapod engagements                # list materialized engagements
+fundapod universe --sector Technology   # browse the US ticker catalogue
 ```
 
 </details>
@@ -182,7 +182,7 @@ compass universe --sector Technology   # browse the US ticker catalogue
 
 ## Persona Packs
 
-Compass ships with three bundled investor personas you can hire immediately:
+FundaPod ships with three bundled investor personas you can hire immediately:
 
 | | Persona | Style | Built-in lens |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Compass ships with three bundled investor personas you can hire immediately:
 | 🟧 | **Charlie Munger** | Latticework of mental models, inversion | Multidisciplinary checklist, "what would make this a terrible idea?" |
 | 🟪 | **Ray Dalio** | Macro, principles-driven, regime-aware | Big cycles, debt dynamics, regime shifts |
 
-You can also distill a new persona from a public figure's Wikipedia page — Compass uses the bundled Buffett skill as a shape template and asks Claude to write the rest. Treat the output as a starting point, then refine by hand.
+You can also distill a new persona from a public figure's Wikipedia page — FundaPod uses the bundled Buffett skill as a shape template and asks Claude to write the rest. Treat the output as a starting point, then refine by hand.
 
 ## License
 
@@ -198,7 +198,7 @@ You can also distill a new persona from a public figure's Wikipedia page — Com
 
 ## Support & Feedback
 
-Compass is actively under development. The core workflow — hire, watchlist, pitch memo, earnings reaction, theme exploration — works end-to-end. Expect rough edges, especially around non-US names and esoteric data sources.
+FundaPod is actively under development. The core workflow — hire, watchlist, pitch memo, earnings reaction, theme exploration — works end-to-end. Expect rough edges, especially around non-US names and esoteric data sources.
 
 - 🐛 **Found a bug?** Open an issue on GitHub.
 - 💡 **Have an idea or a workflow you wish existed?** Open a discussion — feedback shapes the roadmap.

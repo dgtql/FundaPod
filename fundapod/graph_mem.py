@@ -1,7 +1,7 @@
 """Knowledge graph — derived view over the engagements tree.
 
 The PM's accumulated research (pitch memos, earnings reactions, maintenance
-notes, idea-exploration writeups) is the *evidence* in Compass — there is
+notes, idea-exploration writeups) is the *evidence* in FundaPod — there is
 no separate notes database. This module walks ``data/engagements/`` on each
 call and builds a graph the UI can render.
 
@@ -316,7 +316,7 @@ def _first_paragraph(text: str) -> str:
             if buf:
                 break
             continue
-        if stripped.startswith("*Compass"):  # generated metadata line
+        if stripped.startswith("*FundaPod"):  # generated metadata line
             continue
         buf.append(stripped)
         if sum(len(p) for p in buf) > 280:

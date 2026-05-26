@@ -1,4 +1,4 @@
-"""Distill a Compass skill from a famous person's name.
+"""Distill a FundaPod skill from a famous person's name.
 
 Pipeline:
 
@@ -68,7 +68,7 @@ def fetch_wikipedia_extract(name: str, *, timeout: float = 15.0) -> str | None:
             headers={
                 # Wikipedia asks API consumers to identify themselves so
                 # they can contact us if our usage pattern misbehaves.
-                "User-Agent": "Compass/0.1 (fundapod-research; zhudi2825@gmail.com)",
+                "User-Agent": "FundaPod/0.1 (fundapod-research; zhudi2825@gmail.com)",
             },
         )
         r.raise_for_status()
@@ -92,12 +92,12 @@ def fetch_wikipedia_extract(name: str, *, timeout: float = 15.0) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-_AUTHOR_SYSTEM_PROMPT = """You author 'investment-thinking' skills for the Compass platform.
+_AUTHOR_SYSTEM_PROMPT = """You author 'investment-thinking' skills for the FundaPod platform.
 
 You will be given:
 - A target investor's name and target slug.
 - The plain-text Wikipedia extract for that investor.
-- An example skill (Warren Buffett's) showing the exact shape Compass expects.
+- An example skill (Warren Buffett's) showing the exact shape FundaPod expects.
 
 Your output is ONE complete SKILL.md file (frontmatter + body) for the new investor.
 

@@ -1,4 +1,4 @@
-"""Data-source registry — what categories of corpus data can Compass produce?
+"""Data-source registry — what categories of corpus data can FundaPod produce?
 
 A *data source* is the pairing of:
 
@@ -74,7 +74,7 @@ class DataSource:
 
 
 def list_data_sources() -> list[DataSource]:
-    """Every category Compass can produce, sorted alphabetically by category.
+    """Every category FundaPod can produce, sorted alphabetically by category.
 
     Skills are scanned on each call so a freshly-uploaded fetch skill
     shows up on the next request without a restart. Skills that don't

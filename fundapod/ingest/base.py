@@ -1,4 +1,4 @@
-"""Base types for Compass ingestion sources.
+"""Base types for FundaPod ingestion sources.
 
 A ``Source`` knows how to pull primary documents for a ticker; a ``Document``
 is the standardized record of a single fetched item, regardless of which
