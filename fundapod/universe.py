@@ -348,13 +348,13 @@ def fetch_sec_tickers(*, user_agent: str | None = None, timeout: float = 30.0) -
     """Pull the SEC's authoritative ticker file and return normalized rows.
 
     SEC requires a contact User-Agent on every request. We reuse the same
-    ``COMPASS_SEC_USER_NAME`` / ``COMPASS_SEC_USER_EMAIL`` env vars
+    ``FUNDAPOD_SEC_USER_NAME`` / ``FUNDAPOD_SEC_USER_EMAIL`` env vars
     EdgarSource uses so the user only has to set them once.
     """
     import requests  # local import — keeps the module importable without it
 
-    name = os.environ.get("COMPASS_SEC_USER_NAME")
-    email = os.environ.get("COMPASS_SEC_USER_EMAIL")
+    name = os.environ.get("FUNDAPOD_SEC_USER_NAME")
+    email = os.environ.get("FUNDAPOD_SEC_USER_EMAIL")
     ua = user_agent or (f"{name} {email}" if name and email else "Compass research")
 
     response = requests.get(

@@ -64,8 +64,8 @@ DEFAULT_ANALYST_FALLBACK = "maria-chen"
 
 
 def engagements_root() -> Path:
-    """Where engagements live on disk. Overridable via ``COMPASS_DATA_DIR``."""
-    base = Path(os.environ.get("COMPASS_DATA_DIR", "data")).resolve()
+    """Where engagements live on disk. Overridable via ``FUNDAPOD_DATA_DIR``."""
+    base = Path(os.environ.get("FUNDAPOD_DATA_DIR", "data")).resolve()
     return base / "engagements"
 
 

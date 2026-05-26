@@ -12,7 +12,7 @@ from fundapod.engagement import Engagement, Task
 
 @pytest.fixture
 def engagement(tmp_path, monkeypatch):
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     return Engagement.open("NVDA")
 
 

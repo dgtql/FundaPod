@@ -17,7 +17,7 @@ def _write_memo(root: Path, analyst: str, eng_key: str, memo_type: str, name: st
 
 
 def test_empty_tree_returns_empty_graph(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     g = build_graph()
     assert g["stats"]["memo_count"] == 0
     assert g["nodes"] == []
@@ -26,7 +26,7 @@ def test_empty_tree_returns_empty_graph(tmp_path, monkeypatch) -> None:
 
 def test_ticker_memo_emits_three_nodes_two_edges(tmp_path, monkeypatch) -> None:
     """A single ticker memo → memo + ticker + analyst nodes, wrote + covers edges."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     _write_memo(tmp_path, "warren-buffett", "NVDA", "pitch", "2026-01-01.md", "# NVDA Pitch\n\nGreat business.")
 
     g = build_graph()
@@ -46,7 +46,7 @@ def test_ticker_memo_emits_three_nodes_two_edges(tmp_path, monkeypatch) -> None:
 def test_theme_memo_becomes_theme_node_under_house_owner_hidden(tmp_path, monkeypatch) -> None:
     """IDEA-* keys → theme node (not ticker); the synthetic ``house``
     analyst is hidden from the graph."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     _write_memo(tmp_path, "house", "IDEA-CAPEX-SLOWDOWN", "ideas", "2026-01-01.md", "# Capex slowdown ideas")
 
     g = build_graph()
@@ -62,7 +62,7 @@ def test_theme_memo_becomes_theme_node_under_house_owner_hidden(tmp_path, monkey
 def test_cite_edge_parsed_from_memo_body(tmp_path, monkeypatch) -> None:
     """A memo that mentions ``data/engagements/<analyst>/<TICKER>/memos/.../foo.md``
     gets a ``cites`` edge to that memo node."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     _write_memo(
         tmp_path, "warren-buffett", "NVDA", "pitch", "2026-01-01.md",
         "# NVDA pitch\n\nLong NVDA.",
@@ -83,7 +83,7 @@ def test_cite_edge_parsed_from_memo_body(tmp_path, monkeypatch) -> None:
 
 def test_shared_ticker_collapses_to_single_hub(tmp_path, monkeypatch) -> None:
     """Two analysts writing on the same ticker share the ticker node."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     _write_memo(tmp_path, "warren-buffett", "NVDA", "pitch", "a.md", "# A")
     _write_memo(tmp_path, "maria-chen", "NVDA", "pitch", "b.md", "# B")
 
@@ -103,7 +103,7 @@ def test_shared_ticker_collapses_to_single_hub(tmp_path, monkeypatch) -> None:
 def test_layout_assigns_coordinates(tmp_path, monkeypatch) -> None:
     """Layout assigns non-zero coords (deterministic radial). Spot-check
     that hubs land on the outer ring and memos are nearby."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     _write_memo(tmp_path, "warren-buffett", "NVDA", "pitch", "a.md", "# A")
     _write_memo(tmp_path, "maria-chen", "MSFT", "pitch", "b.md", "# B")
 

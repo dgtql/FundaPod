@@ -25,7 +25,7 @@ from fundapod.skills import SkillSpec
 @pytest.fixture
 def engagement(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Engagement:
     """A fresh engagement rooted under ``tmp_path`` with a small artifact tree."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("NVDA", analyst="warren-buffett")
     # Lay down representative artifacts the universal runner should surface.
     (eng.root / ".pipeline" / "docs" / "coverage_brief.json").write_text(

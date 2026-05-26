@@ -47,7 +47,7 @@ VALID_ROLES: tuple[str, ...] = ("pm", "master")
 
 
 def chats_path() -> Path:
-    base = Path(os.environ.get("COMPASS_DATA_DIR", "data")).resolve()
+    base = Path(os.environ.get("FUNDAPOD_DATA_DIR", "data")).resolve()
     return base / "chats.json"
 
 

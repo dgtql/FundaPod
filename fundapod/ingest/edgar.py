@@ -34,12 +34,12 @@ _IDENTITY_INITIALIZED = False
 def _ensure_identity(user_name: str | None, user_email: str | None) -> None:
     """Configure edgartools' SEC user-agent identity. Idempotent."""
     global _IDENTITY_INITIALIZED
-    name = user_name or os.environ.get("COMPASS_SEC_USER_NAME")
-    email = user_email or os.environ.get("COMPASS_SEC_USER_EMAIL")
+    name = user_name or os.environ.get("FUNDAPOD_SEC_USER_NAME")
+    email = user_email or os.environ.get("FUNDAPOD_SEC_USER_EMAIL")
     if not name or not email:
         raise EdgarConfigError(
-            "EDGAR requires identification. Set COMPASS_SEC_USER_NAME and "
-            "COMPASS_SEC_USER_EMAIL in your environment or .env file. "
+            "EDGAR requires identification. Set FUNDAPOD_SEC_USER_NAME and "
+            "FUNDAPOD_SEC_USER_EMAIL in your environment or .env file. "
             "See https://www.sec.gov/os/accessing-edgar-data"
         )
     set_identity(f"{name} {email}")

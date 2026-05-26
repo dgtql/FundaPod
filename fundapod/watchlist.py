@@ -36,8 +36,8 @@ from typing import Any
 
 
 def watchlist_path() -> Path:
-    """Where the watchlist lives on disk (per-user; honours COMPASS_DATA_DIR)."""
-    base = Path(os.environ.get("COMPASS_DATA_DIR", "data")).resolve()
+    """Where the watchlist lives on disk (per-user; honours FUNDAPOD_DATA_DIR)."""
+    base = Path(os.environ.get("FUNDAPOD_DATA_DIR", "data")).resolve()
     return base / "my-universe.json"
 
 

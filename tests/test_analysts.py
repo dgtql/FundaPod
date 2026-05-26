@@ -26,7 +26,7 @@ from fundapod.analysts import (
 
 @pytest.fixture
 def data_dir(tmp_path, monkeypatch):
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     return tmp_path
 
 

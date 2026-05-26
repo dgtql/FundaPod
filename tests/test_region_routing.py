@@ -34,7 +34,7 @@ def _load_skill_run(slug: str):
 @pytest.fixture
 def eu_engagement(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Engagement:
     """Materialize an Engagement for AKSO.OL under a temp data dir."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     return Engagement.open("AKSO.OL", analyst="warren-buffett")
 
 
@@ -181,7 +181,7 @@ def test_dispatcher_marks_task_as_skipped_when_run_returns_skipped_reason() -> N
     # the exact path the user hit.
     import tempfile, os
     tmpdir = tempfile.mkdtemp()
-    os.environ["COMPASS_DATA_DIR"] = tmpdir
+    os.environ["FUNDAPOD_DATA_DIR"] = tmpdir
     try:
         eng = Engagement.open("AKSO.OL", analyst="warren-buffett")
         # Plant a single task that calls fetch-sec-filing (which is region-gated).
@@ -216,7 +216,7 @@ def test_skipped_dependency_does_not_block_downstream() -> None:
 
     import tempfile, os
     tmpdir = tempfile.mkdtemp()
-    os.environ["COMPASS_DATA_DIR"] = tmpdir
+    os.environ["FUNDAPOD_DATA_DIR"] = tmpdir
     try:
         eng = Engagement.open("AKSO.OL", analyst="warren-buffett")
         eng.save_tasks([
@@ -254,7 +254,7 @@ def test_fetch_wikipedia_overview_writes_marker_when_not_found(
     """When Wikipedia has no page (or the network fetch fails), the skill
     writes a 'not found' marker file rather than raising — the dispatcher
     keeps going and the compose agent sees an explicit "we tried" note."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("AKSO.OL", analyst="warren-buffett")
 
     # Monkeypatch the network fetcher to return None — simulates a miss.
@@ -281,7 +281,7 @@ def test_fetch_wikipedia_overview_writes_extract_when_found(
 ) -> None:
     """The happy path — Wikipedia returns prose, the skill writes a
     properly-prefixed Markdown file with header metadata."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("AKSO.OL", analyst="warren-buffett")
 
     fake_extract = (

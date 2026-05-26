@@ -31,7 +31,7 @@ from fastapi.testclient import TestClient
 @pytest.fixture
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     """Fresh FastAPI client over a temp data dir — no roster bleed from earlier tests."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     # Re-import the app under the new env so engagements_root() / analysts_path()
     # resolve under tmp_path. The app module reads env at request time, so a
     # fresh client is enough.
@@ -147,7 +147,7 @@ async def test_dispatcher_routes_buffett_through_universal_runner(
     the chain: planner template → tasks.json → dispatcher → no run.py →
     ``run_agent_skill_default`` invoked with the right SkillSpec + Task.
     """
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     from fundapod.dispatcher import run_engagement
     from fundapod.engagement import Engagement
     from fundapod.planner import plan

@@ -71,8 +71,8 @@ DATA_ENGINEER_SLUG = "data-engineer"
 
 
 def analysts_path() -> Path:
-    """Per-user JSON file location. Honors ``COMPASS_DATA_DIR``."""
-    base = Path(os.environ.get("COMPASS_DATA_DIR", "data")).resolve()
+    """Per-user JSON file location. Honors ``FUNDAPOD_DATA_DIR``."""
+    base = Path(os.environ.get("FUNDAPOD_DATA_DIR", "data")).resolve()
     return base / "analysts.json"
 
 

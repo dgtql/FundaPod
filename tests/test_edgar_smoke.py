@@ -19,14 +19,14 @@ from fundapod.ingest.edgar import EdgarSource
 
 def _sec_creds_available() -> bool:
     return bool(
-        os.environ.get("COMPASS_SEC_USER_NAME")
-        and os.environ.get("COMPASS_SEC_USER_EMAIL")
+        os.environ.get("FUNDAPOD_SEC_USER_NAME")
+        and os.environ.get("FUNDAPOD_SEC_USER_EMAIL")
     )
 
 
 pytestmark = pytest.mark.skipif(
     not _sec_creds_available(),
-    reason="COMPASS_SEC_USER_NAME / _EMAIL not set; skipping EDGAR network test.",
+    reason="FUNDAPOD_SEC_USER_NAME / _EMAIL not set; skipping EDGAR network test.",
 )
 
 

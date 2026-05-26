@@ -20,7 +20,7 @@ from fundapod.watchlist import (
 @pytest.fixture
 def wl_path(tmp_path, monkeypatch):
     """Redirect the watchlist to a per-test temp file."""
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     return tmp_path / "my-universe.json"
 
 

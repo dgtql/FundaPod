@@ -11,7 +11,7 @@ from fundapod.engagement import Engagement, Task, resolve_analyst
 
 
 def test_engagement_open_materializes_layout(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("NVDA")
     assert eng.ticker == "NVDA"
     assert eng.analyst_slug == "maria-chen"
@@ -20,7 +20,7 @@ def test_engagement_open_materializes_layout(tmp_path, monkeypatch) -> None:
 
 
 def test_brief_roundtrip(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("SOC")
     assert eng.load_brief() is None
     eng.save_brief({"thesis_one_liner": "X", "kpis": []})
@@ -31,7 +31,7 @@ def test_brief_roundtrip(tmp_path, monkeypatch) -> None:
 
 
 def test_tasks_roundtrip(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("NVDA")
     tasks = [Task(id="t1", stage="ingest", title="t1", skill="fetch-sec-filing")]
     eng.save_tasks(tasks, template="pitch-memo")
@@ -42,7 +42,7 @@ def test_tasks_roundtrip(tmp_path, monkeypatch) -> None:
 
 
 def test_resolve_analyst_falls_back(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     assert resolve_analyst("NVDA") == "maria-chen"
     assert resolve_analyst("SOC") == "david-park"
     # Unknown ticker → fallback
@@ -52,7 +52,7 @@ def test_resolve_analyst_falls_back(tmp_path, monkeypatch) -> None:
 
 
 def test_log_event_appends_jsonl(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("FUNDAPOD_DATA_DIR", str(tmp_path))
     eng = Engagement.open("NVDA")
     eng.log_event({"type": "test", "n": 1})
     eng.log_event({"type": "test", "n": 2})

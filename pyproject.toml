@@ -39,7 +39,7 @@ dev = [
 ]
 
 [project.scripts]
-compass = "fundapod.cli:app"
+fundapod = "fundapod.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/dgtql/FundaPod"

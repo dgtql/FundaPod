@@ -294,7 +294,7 @@ def refresh_universe_cmd(
     consumed by the FastAPI ``/api/universe`` endpoint plus the
     ``fundapod universe`` listing.
 
-    Requires ``COMPASS_SEC_USER_NAME`` and ``COMPASS_SEC_USER_EMAIL`` to be
+    Requires ``FUNDAPOD_SEC_USER_NAME`` and ``FUNDAPOD_SEC_USER_EMAIL`` to be
     set (SEC requires a User-Agent on every request).
     """
     typer.echo(
