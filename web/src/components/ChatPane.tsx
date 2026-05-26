@@ -2,7 +2,7 @@
  * ChatPane — analyst (or master agent) chat surface.
  *
  * Tasks + sessions + messages are persisted via `/api/chats/{ownerKey}`
- * (see `compass/chats.py`). Navigating away and coming back resumes
+ * (see `fundapod/chats.py`). Navigating away and coming back resumes
  * exactly where the PM left off.
  *
  *   ┌───────┬──────────────────────────┬───────┐
@@ -82,7 +82,7 @@ const MODEL_LABEL: Record<ChatModel, string> = {
 };
 
 /** The auto-injected Data Engineer's slug. Mirrors ``DATA_ENGINEER_SLUG``
- *  in ``compass/analysts.py``. Used to gate the "Save as spec" affordance. */
+ *  in ``fundapod/analysts.py``. Used to gate the "Save as spec" affordance. */
 const DATA_ENGINEER_SLUG = 'data-engineer';
 
 type CounterpartyAvatar = {
@@ -2064,7 +2064,7 @@ function mergeMemoTasks(
 }
 
 /** Engagement-phase taxonomy used to group the in-chat task list. Mirrors
- *  ``compass.engagement.PHASES`` so the order stays consistent with the
+ *  ``fundapod.engagement.PHASES`` so the order stays consistent with the
  *  right-rail Tasks tab. */
 const MEMO_STAGE_ORDER: MemoRunTask['stage'][] = [
   'setup', 'ingest', 'analyze', 'compose', 'maintain',

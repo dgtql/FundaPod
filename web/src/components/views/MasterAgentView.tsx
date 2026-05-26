@@ -29,7 +29,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 /** Synthetic analyst slug all master-agent idea-exploration engagements
- *  land under. Mirrors ``compass.chat_skills.HOUSE_ANALYST_SLUG``. */
+ *  land under. Mirrors ``fundapod.chat_skills.HOUSE_ANALYST_SLUG``. */
 const HOUSE_SLUG = 'house';
 
 /** Polling cadence for the right-rail tasks/files panes. Fast enough that

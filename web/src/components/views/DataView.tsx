@@ -197,7 +197,7 @@ export function DataView() {
               </Badge>
             </CardTitle>
             <CardDescription>
-              Categories Compass can fetch. Each entry is a <code className="font-mono text-[11px]">fetch-*</code> skill
+              Categories FundaPod can fetch. Each entry is a <code className="font-mono text-[11px]">fetch-*</code> skill
               with a <code className="font-mono text-[11px]">produces:</code> block in its frontmatter — drop a new
               skill folder under <code className="font-mono text-[11px]">skills/</code> and it appears here on the
               next load. Compose skills consume these via <code className="font-mono text-[11px]">needs:</code>.

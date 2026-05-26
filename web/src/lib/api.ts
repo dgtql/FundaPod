@@ -1,8 +1,8 @@
 /**
- * Thin fetch wrappers for the Compass FastAPI backend.
+ * Thin fetch wrappers for the FundaPod FastAPI backend.
  *
- * Endpoints are documented in `compass/api.py`. In dev, Vite's `/api/*`
- * proxy forwards to http://127.0.0.1:8001 (the default `compass serve`
+ * Endpoints are documented in `fundapod/api.py`. In dev, Vite's `/api/*`
+ * proxy forwards to http://127.0.0.1:8001 (the default `fundapod serve`
  * port); in production, FastAPI serves the SPA from the same origin so
  * relative paths work in both modes.
  */
@@ -763,7 +763,7 @@ export function getEngagementArtifact(
 
 // --- Knowledge graph -------------------------------------------------------
 
-/** One node in the knowledge graph — see ``compass/graph_mem.py``.
+/** One node in the knowledge graph — see ``fundapod/graph_mem.py``.
  *  ``kind`` drives both the visual style and the side-panel layout. */
 export type ApiGraphNode = {
   id: string;
@@ -996,7 +996,7 @@ export type MemoStreamHandlers = {
    *  the UI can show the latest say under the right task row. */
   onSay?: (data: { task_id?: string; message: string; elapsed?: number }) => void;
   /** Every tool invocation the agent makes during a task (WebSearch,
-   *  WebFetch, Read, Write, ...). Fired by ``compass.tools.make_tool_logger``
+   *  WebFetch, Read, Write, ...). Fired by ``fundapod.tools.make_tool_logger``
    *  through the dispatcher's tagged on_event, so the PM sees in real
    *  time what the agent is doing — not just task-level status. */
   onTool?: (data: {
@@ -1121,7 +1121,7 @@ export type ApiDataSource = {
   description: string;
 };
 
-/** List every data category Compass knows how to fetch.
+/** List every data category FundaPod knows how to fetch.
  *
  *  Derived from skill frontmatter — uploading a new fetch-* skill (with a
  *  ``produces:`` block) makes a new entry appear here on the next call.

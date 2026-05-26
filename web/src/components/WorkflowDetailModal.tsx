@@ -74,7 +74,7 @@ const NODE_Y = 100;       // vertical stride within a lane
 const ORIGIN_X = 40;
 const ORIGIN_Y = 60;
 
-const LS_KEY = (name: string) => `compass:workflow-layout:${name}`;
+const LS_KEY = (name: string) => `fundapod:workflow-layout:${name}`;
 
 // ---------------------------------------------------------------------------
 // Custom node component — a small card with stage chip + skill name

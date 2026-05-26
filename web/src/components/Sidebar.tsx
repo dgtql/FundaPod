@@ -60,7 +60,7 @@ function statusDot(s: AnalystStatus) {
   return <span className={cn('w-1.5 h-1.5 rounded-full inline-block', color)} />;
 }
 
-const PERSISTED_FOLD_KEY = 'compass.sidebar.fold';
+const PERSISTED_FOLD_KEY = 'fundapod.sidebar.fold';
 type Folded = { analysts: boolean; library: boolean };
 const DEFAULT_FOLD: Folded = { analysts: false, library: false };
 

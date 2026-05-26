@@ -157,7 +157,7 @@ function ErrorPanel({ error, onReload }: { error: string; onReload: () => void }
           Could not load your universe
         </CardTitle>
         <CardDescription>
-          Start the API with <code className="text-primary">python -m compass.cli serve</code> and reload. Detail: <span className="font-mono text-xs">{error}</span>
+          Start the API with <code className="text-primary">python -m fundapod.cli serve</code> and reload. Detail: <span className="font-mono text-xs">{error}</span>
         </CardDescription>
       </CardHeader>
       <div className="px-6 pb-4">

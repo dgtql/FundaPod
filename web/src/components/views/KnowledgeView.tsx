@@ -2,7 +2,7 @@
  * KnowledgeView — interactive graph of the PM's research history.
  *
  * The graph is a derived view over ``data/engagements/`` (see
- * ``compass/graph_mem.py``). Four node kinds:
+ * ``fundapod/graph_mem.py``). Four node kinds:
  *
  *   * memo    — a written deliverable (pitch, earnings, idea, …)
  *   * ticker  — a covered company (NVDA, MSFT, …)

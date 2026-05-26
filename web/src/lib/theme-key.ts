@@ -6,13 +6,13 @@
  * derived from the PM's framing message. The frontend regenerates the
  * same slug to look up engagement files for a given chat session.
  *
- * Keep this in sync with ``compass.chat_skills.theme_key_from_text``.
+ * Keep this in sync with ``fundapod.chat_skills.theme_key_from_text``.
  */
 
 const THEME_PREFIX = 'IDEA-';
 const THEME_MAX_LEN = 40;
 
-/** Mirror of ``compass.chat_skills.theme_key_from_text``. Idempotent for
+/** Mirror of ``fundapod.chat_skills.theme_key_from_text``. Idempotent for
  *  the same input so the engagement directory stays stable across
  *  re-runs of the same theme. */
 export function themeKeyFromText(text: string, maxLen = THEME_MAX_LEN): string {

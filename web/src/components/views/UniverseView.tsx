@@ -411,9 +411,9 @@ function ErrorPanel({ error }: { error: string }) {
         </CardTitle>
         <CardDescription>
           {isMissingSeed ? (
-            <>Run <code className="text-primary">python -m compass.cli refresh-universe</code> and reload.</>
+            <>Run <code className="text-primary">python -m fundapod.cli refresh-universe</code> and reload.</>
           ) : (
-            <>Start the API with <code className="text-primary">python -m compass.cli serve</code> (default port 8001). Detail: <span className="font-mono text-xs">{error}</span></>
+            <>Start the API with <code className="text-primary">python -m fundapod.cli serve</code> (default port 8001). Detail: <span className="font-mono text-xs">{error}</span></>
           )}
         </CardDescription>
       </CardHeader>
