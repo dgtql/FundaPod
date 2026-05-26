@@ -144,8 +144,8 @@ Sigue el prompt de OAuth. FundaPod recoge las credenciales automáticamente.
 La SEC requiere un nombre y un email en el User-Agent para las requests de filings. Copia `.env.example` a `.env` y configura:
 
 ```env
-COMPASS_SEC_USER_NAME=Tu Nombre
-COMPASS_SEC_USER_EMAIL=tu@example.com
+FUNDAPOD_SEC_USER_NAME=Tu Nombre
+FUNDAPOD_SEC_USER_EMAIL=tu@example.com
 ```
 
 ### Arranca el workbench

@@ -144,8 +144,8 @@ claude /login
 SEC 要求在文件请求的 User-Agent 中提供姓名和邮箱。把 `.env.example` 复制为 `.env`，然后设置：
 
 ```env
-COMPASS_SEC_USER_NAME=您的姓名
-COMPASS_SEC_USER_EMAIL=you@example.com
+FUNDAPOD_SEC_USER_NAME=您的姓名
+FUNDAPOD_SEC_USER_EMAIL=you@example.com
 ```
 
 ### 启动工作台

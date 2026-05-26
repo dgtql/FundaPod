@@ -150,8 +150,8 @@ claude /login
 تتطلب SEC اسمًا وبريدًا إلكترونيًا في رأس User-Agent لطلبات الإيداعات. انسخ `.env.example` إلى `.env` واضبط:
 
 ```env
-COMPASS_SEC_USER_NAME=Your Name
-COMPASS_SEC_USER_EMAIL=you@example.com
+FUNDAPOD_SEC_USER_NAME=Your Name
+FUNDAPOD_SEC_USER_EMAIL=you@example.com
 ```
 
 ### تشغيل ورشة العمل

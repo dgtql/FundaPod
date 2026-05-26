@@ -144,8 +144,8 @@ Follow the OAuth prompt. FundaPod picks up the credentials automatically.
 SEC requires a name + email in the User-Agent for filings requests. Copy `.env.example` to `.env` and set:
 
 ```env
-COMPASS_SEC_USER_NAME=Your Name
-COMPASS_SEC_USER_EMAIL=you@example.com
+FUNDAPOD_SEC_USER_NAME=Your Name
+FUNDAPOD_SEC_USER_EMAIL=you@example.com
 ```
 
 ### Start the workbench
@@ -169,6 +169,21 @@ fundapod status NVDA                # see brief + per-task status
 fundapod engagements                # list materialized engagements
 fundapod universe --sector Technology   # browse the US ticker catalogue
 ```
+
+</details>
+
+<details>
+<summary><strong>Working on the frontend?</strong></summary>
+
+The shipped web UI is pre-built, so end users don't need Node. If you want to edit the React app, run a Vite dev server alongside `fundapod serve`:
+
+```bash
+cd web
+npm install     # first time only
+npm run dev     # Vite on http://localhost:5173, proxies /api to :8001
+```
+
+Keep `fundapod serve` running in another terminal — the dev server forwards `/api/*` calls to it. When you're done editing, `npm run build` re-generates the bundle into `fundapod/static/` (which is what production `fundapod serve` ships).
 
 </details>
 
