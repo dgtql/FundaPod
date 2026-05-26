@@ -1,0 +1,94 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+dist/
+sdist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.python-version
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ===== Node / Frontend (web/) =====
+node_modules/
+.vite/
+*.local
+*.tsbuildinfo
+
+# We commit the built frontend (compass/static/) so `pip install` is
+# self-sufficient, but skip source maps — they're large and only useful
+# alongside the original sources, which live in web/.
+compass/static/**/*.map
+
+# ===== Editors / OS =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== Secrets =====
+.env
+.env.local
+.env.*.local
+
+# ===== Compass runtime data =====
+# Only ignore the top-level data/ (per-user engagements + caches).
+# `compass/data/` is packaged with the install (universe seed, etc.) and
+# must stay tracked — leading slash anchors the pattern to the repo root.
+/data/
+# Same shape if `compass` commands get run from web/ by mistake (Vite's cwd).
+/web/data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# ===== Claude Code local state =====
+.claude/
+CLAUDE.md
+
+# ===== Internal design docs =====
+docs/
+
+# ===== Personal reference materials =====
+background/

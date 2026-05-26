@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background:            0 0% 100%;
+    --foreground:            222.2 84% 4.9%;
+    --card:                  0 0% 100%;
+    --card-foreground:       222.2 84% 4.9%;
+    --popover:               0 0% 100%;
+    --popover-foreground:    222.2 84% 4.9%;
+    --primary:               195 80% 45%;
+    --primary-foreground:    210 40% 98%;
+    --secondary:             210 40% 96.1%;
+    --secondary-foreground:  213 45% 15%;
+    --muted:                 210 40% 96.1%;
+    --muted-foreground:      215.4 16.3% 46.9%;
+    --accent:                210 40% 96.1%;
+    --accent-foreground:     213 45% 15%;
+    --destructive:           0 84.2% 60.2%;
+    --destructive-foreground:210 40% 98%;
+    --border:                214.3 31.8% 91.4%;
+    --input:                 214.3 31.8% 91.4%;
+    --ring:                  195 80% 45%;
+    --radius:                0.5rem;
+
+    --nav-glass-bg:          0 0% 100% / 0.7;
+    --nav-glass-blur:        20px;
+    --nav-glass-saturate:    1.8;
+    --nav-tab-glow:          195 80% 45% / 0.18;
+    --nav-tab-ring:          195 80% 45% / 0.10;
+    --nav-divider-color:     214.3 31.8% 91.4% / 0.5;
+  }
+
+  .dark {
+    --background:            213 45% 8%;
+    --foreground:            210 40% 98%;
+    --card:                  213 45% 11%;
+    --card-foreground:       210 40% 98%;
+    --popover:               213 45% 11%;
+    --popover-foreground:    210 40% 98%;
+    --primary:               195 85% 55%;
+    --primary-foreground:    213 45% 10%;
+    --secondary:             213 35% 17%;
+    --secondary-foreground:  210 40% 98%;
+    --muted:                 213 35% 17%;
+    --muted-foreground:      215 20.2% 65.1%;
+    --accent:                213 35% 17%;
+    --accent-foreground:     210 40% 98%;
+    --destructive:           0 62.8% 30.6%;
+    --destructive-foreground:210 40% 98%;
+    --border:                213 35% 17%;
+    --input:                 213 25% 35%;
+    --ring:                  195 85% 55%;
+
+    --nav-glass-bg:          213 45% 11% / 0.55;
+    --nav-glass-blur:        24px;
+    --nav-glass-saturate:    1.6;
+    --nav-tab-glow:          195 85% 55% / 0.25;
+    --nav-tab-ring:          195 85% 55% / 0.15;
+    --nav-divider-color:     213 35% 17% / 0.5;
+  }
+
+  * { @apply border-border; box-sizing: border-box; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+
+  body, div, section, article, aside, header, footer, nav, main,
+  h1, h2, h3, h4, h5, h6, p, span, blockquote, ul, ol, li {
+    transition: background-color 200ms ease-in-out,
+                border-color 200ms ease-in-out,
+                color 200ms ease-in-out;
+  }
+
+  button, a, input, textarea, select, [role="button"] {
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer utilities {
+  .nav-glass {
+    background: hsl(var(--nav-glass-bg));
+    backdrop-filter: blur(var(--nav-glass-blur)) saturate(var(--nav-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--nav-glass-blur)) saturate(var(--nav-glass-saturate));
+  }
+  .nav-tab-active {
+    box-shadow: 0 1px 8px hsl(var(--nav-tab-glow)),
+                0 0 0 1px hsl(var(--nav-tab-ring));
+  }
+  .nav-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--nav-divider-color)) 20%, hsl(var(--nav-divider-color)) 80%, transparent);
+  }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground)) transparent; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background-color: hsl(var(--muted-foreground)); border-radius: 3px; }
+
+  .ev-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+    font-size: 0.75em;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 1px;
+    border: 1px solid hsl(var(--primary) / 0.3);
+  }
+  .ev-tag:hover { background: hsl(var(--primary) / 0.25); }
+  .ev-tag.is-active { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+  .spinner {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    border: 2px solid hsl(var(--primary));
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Inline citation chip — ``[1]``, ``[2]``, ... in rendered memos.
+     Hover tooltip pulls its text from the ``data-ref`` attr set by
+     ``CitedMarkdown`` after marked render.
+
+     Always-present pseudo-elements with opacity toggle (rather than
+     conditional ``content``) so the bundler / minifier can't collapse
+     the hover-only rule and silently drop the tooltip. */
+  .citation {
+    position: relative;
+    display: inline-block;
+    font-size: 0.85em;
+    color: hsl(var(--primary));
+    font-weight: 500;
+    cursor: help;
+    padding: 0 1px;
+    text-decoration: underline dotted hsl(var(--primary) / 0.5);
+    text-underline-offset: 2px;
+  }
+  .citation:hover { background: hsl(var(--primary) / 0.08); border-radius: 3px; }
+  .citation::after {
+    content: attr(data-ref);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: normal;
+    width: max-content;
+    max-width: 320px;
+    text-align: left;
+    z-index: 60;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease-in;
+  }
+  /* Small caret connecting the tooltip to the citation. */
+  .citation::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: hsl(var(--border));
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease-in;
+  }
+  .citation:hover::after,
+  .citation:focus::after,
+  .citation:hover::before,
+  .citation:focus::before {
+    opacity: 1;
+  }
+}
