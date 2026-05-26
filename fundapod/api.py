@@ -32,17 +32,17 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from compass.dispatcher import run_engagement
-from compass.engagement import (
+from fundapod.dispatcher import run_engagement
+from fundapod.engagement import (
     Engagement,
     compute_analyst_live_status,
     engagements_root,
     list_engagements,
     resolve_analyst,
 )
-from compass.planner import list_templates, plan as plan_template
-from compass.skills import list_skills
-from compass.universe import (
+from fundapod.planner import list_templates, plan as plan_template
+from fundapod.skills import list_skills
+from fundapod.universe import (
     ACTIVE_REGIONS,
     ALLOWED_EXCHANGES,
     CAP_BUCKETS,
@@ -53,13 +53,13 @@ from compass.universe import (
     filter_tickers,
     load_universe,
 )
-from compass.watchlist import (
+from fundapod.watchlist import (
     add_ticker as watchlist_add,
     hydrate as watchlist_hydrate,
     load_watchlist,
     remove_ticker as watchlist_remove,
 )
-from compass.analysts import (
+from fundapod.analysts import (
     Analyst,
     create_analyst,
     delete_analyst,
@@ -69,8 +69,8 @@ from compass.analysts import (
     update_analyst,
     update_analyst_coverage,
 )
-from compass.packs import delete_pack as delete_pack_fn, get_pack, list_packs
-from compass.chats import (
+from fundapod.packs import delete_pack as delete_pack_fn, get_pack, list_packs
+from fundapod.chats import (
     append_message as chats_append_message,
     create_session as chats_create_session,
     create_task as chats_create_task,
@@ -88,7 +88,7 @@ _STATIC_DIR = Path(__file__).parent / "static"
 _SPECS_DIR = Path(__file__).resolve().parent.parent / "specs" / "data"
 
 # In-memory run registry: run_id -> dict. Lets the UI poll a long-running
-# `compass run` invocation without holding the HTTP request open.
+# `fundapod run` invocation without holding the HTTP request open.
 _RUNS: dict[str, dict] = {}
 
 
@@ -186,7 +186,7 @@ async def stream_engagement_events(analyst: str, ticker: str):
     Heartbeats keep proxies / browser idle-timeouts from closing the
     connection. The client should treat them as no-ops.
     """
-    from compass.events import subscribe
+    from fundapod.events import subscribe
 
     # Resolve to the same path Engagement.open uses so the subscriber
     # key matches what publishers will broadcast under.
@@ -331,14 +331,14 @@ def get_universe(
     ``matched`` is the number of rows that satisfied the filters (before
     pagination); ``count`` is the page size returned.
 
-    Run ``compass refresh-universe`` once to seed the file. Subsequent
+    Run ``fundapod refresh-universe`` once to seed the file. Subsequent
     calls reuse the in-memory load.
     """
     loaded = load_universe()
     if loaded is None:
         raise HTTPException(
             status_code=503,
-            detail="universe seed missing — run `compass refresh-universe` first.",
+            detail="universe seed missing — run `fundapod refresh-universe` first.",
         )
 
     # Region filter goes through filter_tickers; the response's top-level
@@ -397,7 +397,7 @@ def get_sectors() -> list[str]:
 def get_exchanges(
     region: str | None = Query(None, description="Narrow to exchanges that belong to this region (e.g. 'US' or 'EU'). Omit for all."),
 ) -> list[str]:
-    from compass.universe import exchanges_for_region
+    from fundapod.universe import exchanges_for_region
     return exchanges_for_region(region)
 
 
@@ -653,7 +653,7 @@ def get_analyst_deliverables(slug: str) -> dict:
     are exposed separately via the per-engagement
     ``/api/engagements/{a}/{t}/files`` endpoint.
     """
-    from compass.engagement import engagements_root
+    from fundapod.engagement import engagements_root
 
     root = engagements_root() / slug
     if not root.exists():
@@ -766,7 +766,7 @@ def get_analyst_tasks_all(slug: str) -> dict:
     by ``finished_at`` (then ``started_at``, then position in tasks.json)
     so the most recent activity floats to the top.
     """
-    from compass.engagement import engagements_root
+    from fundapod.engagement import engagements_root
 
     root = engagements_root() / slug
     if not root.exists():
@@ -894,7 +894,7 @@ async def suggest_chat_task_title(owner_key: str, task_id: str, req: SuggestChat
     Falls back silently to the original title on any LLM failure (the
     helper itself swallows errors and returns the fallback).
     """
-    from compass.llm import suggest_task_title
+    from fundapod.llm import suggest_task_title
 
     title = await suggest_task_title(chip=req.chip, message=req.message)
     if not title:
@@ -956,7 +956,7 @@ async def stream_chat_message(owner_key: str, session_id: str, req: AppendMessag
         event: error
         data: {"error": "..."}
     """
-    from compass.llm import stream_reply, OAuthUnavailable
+    from fundapod.llm import stream_reply, OAuthUnavailable
 
     # Persist the PM message up front so the UI can render it immediately
     # off the first SSE event, and so the LLM call sees it in the history.
@@ -1052,7 +1052,7 @@ async def suggest_chat_workflow(owner_key: str, req: SuggestWorkflowReq) -> dict
     come from the supplied workflow list so the confirmation bubble can
     say "Detected: Full Pitch on NVDA" without a second round-trip.
     """
-    from compass.llm import suggest_memo_ticker, suggest_workflow
+    from fundapod.llm import suggest_memo_ticker, suggest_workflow
 
     workflow_command = await suggest_workflow(
         message=req.message,
@@ -1097,7 +1097,7 @@ async def suggest_chat_memo_ticker(owner_key: str, req: SuggestMemoTickerReq) ->
     analyst slug → that analyst's coverage; ``master`` → the watchlist.
     Falls back to the universe-derived `name` for the LLM prompt.
     """
-    from compass.llm import suggest_memo_ticker
+    from fundapod.llm import suggest_memo_ticker
 
     candidates = req.candidates
     if not candidates:
@@ -1158,7 +1158,7 @@ async def stream_chat_memo(owner_key: str, session_id: str, req: RunMemoReq):
         event: done                data: {summary, session}
         event: error               data: {error}
     """
-    from compass.chat_skills import run_memo_for_chat
+    from fundapod.chat_skills import run_memo_for_chat
 
     # Persist the PM message up front if one was supplied (mirrors the
     # streaming chat endpoint so the transcript is consistent).
@@ -1303,7 +1303,7 @@ def _format_memo_summary(summary: dict) -> str:
 @app.post("/api/chats/{owner_key}/sessions/{session_id}/messages")
 async def post_chat_message(owner_key: str, session_id: str, req: AppendMessageReq) -> dict:
     """Append a PM message; call Claude (OAuth-only) for the reply."""
-    from compass.llm import generate_reply, OAuthUnavailable
+    from fundapod.llm import generate_reply, OAuthUnavailable
 
     try:
         session = chats_append_message(owner_key, session_id, role=req.role, text=req.text)
@@ -1405,7 +1405,7 @@ async def post_distill_skill(req: DistillSkillReq) -> dict:
     review + edit before the user commits it to disk via the regular
     upload endpoint.
     """
-    from compass.distill import distill_skill_from_name
+    from fundapod.distill import distill_skill_from_name
 
     if not _safe_skill_slug(req.slug):
         raise HTTPException(
@@ -1458,7 +1458,7 @@ async def post_distill_skill_stream(req: DistillSkillReq):
 
     On failure (wiki missing / SDK error) emits a single ``error`` event.
     """
-    from compass.distill import distill_skill_from_name
+    from fundapod.distill import distill_skill_from_name
 
     if not _safe_skill_slug(req.slug):
         raise HTTPException(
@@ -1529,7 +1529,7 @@ def post_skill(req: UploadSkillReq) -> dict:
     and ``allowed-tools: [Read]`` inferred. The file is written as-is so
     the user can keep editing it on disk; the loader does the wrapping.
     """
-    from compass.skills import SKILLS_DIR, load_skill
+    from fundapod.skills import SKILLS_DIR, load_skill
 
     if not _safe_skill_slug(req.slug):
         raise HTTPException(
@@ -1579,8 +1579,8 @@ def post_skill(req: UploadSkillReq) -> dict:
     # can execute the workflow immediately.
     created_pack_id: str | None = None
     if req.pack is not None:
-        from compass.packs import PACKS_DIR
-        from compass.planner import register_persona_template
+        from fundapod.packs import PACKS_DIR
+        from fundapod.planner import register_persona_template
         pack_id = req.slug
         PACKS_DIR.mkdir(parents=True, exist_ok=True)
         pack_manifest = {
@@ -1674,7 +1674,7 @@ def get_skill(slug: str) -> dict:
     lightweight; this endpoint surfaces them when the user actually
     clicks into a card.
     """
-    from compass.skills import load_skill
+    from fundapod.skills import load_skill
     try:
         spec = load_skill(slug)
     except FileNotFoundError as exc:
@@ -1725,9 +1725,9 @@ def get_knowledge_graph() -> dict:
     """Derived knowledge graph over the engagements tree.
 
     Returns ``{nodes, edges, stats}``. Rebuilt on every request — see
-    ``compass.graph_mem`` for the node / edge taxonomy and layout.
+    ``fundapod.graph_mem`` for the node / edge taxonomy and layout.
     """
-    from compass.graph_mem import build_graph
+    from fundapod.graph_mem import build_graph
     return build_graph()
 
 
@@ -1744,8 +1744,8 @@ def get_template_tasks(name: str, ticker: str = Query("TICKER", min_length=1)) -
     ``title``, ``skill``, ``priority``, ``task_type``, ``description``,
     ``params``, ``artifact_path``, ``depends_on``.
     """
-    from compass.planner import TEMPLATES
-    from compass.engagement import Engagement
+    from fundapod.planner import TEMPLATES
+    from fundapod.engagement import Engagement
 
     if name not in TEMPLATES:
         raise HTTPException(status_code=404, detail=f"unknown template: {name}")
@@ -1776,7 +1776,7 @@ def get_templates_detail() -> dict:
     ``maintenance-refresh``, ``deep-dive``) have no owning pack and
     surface with ``pack_id: null``.
     """
-    from compass.planner import inspect_template
+    from fundapod.planner import inspect_template
 
     # Reverse-index: which pack ships this workflow command, and what
     # display label + description did the pack give it?
@@ -1870,7 +1870,7 @@ def get_data_inventory() -> dict:
     consumes: ``inventory`` rollups (count + tickers + last updated per
     category) and a flat newest-first ``items`` list.
     """
-    from compass.engagement import engagements_root
+    from fundapod.engagement import engagements_root
     from datetime import datetime, timezone  # noqa: F401 — see top of file
     root = engagements_root()
     items: list[dict] = []
@@ -2020,7 +2020,7 @@ def get_data_sources() -> dict:
     block contributes one entry. Adding a new fetch skill via the upload
     UI makes a new entry appear here on next request, no restart needed.
     """
-    from compass.data_sources import list_data_sources
+    from fundapod.data_sources import list_data_sources
     rows = list_data_sources()
     return {"count": len(rows), "data_sources": [r.to_dict() for r in rows]}
 

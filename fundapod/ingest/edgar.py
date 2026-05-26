@@ -21,7 +21,7 @@ from pathlib import Path
 
 from edgar import Company, set_identity
 
-from compass.ingest.base import Document, Source
+from fundapod.ingest.base import Document, Source
 
 
 class EdgarConfigError(RuntimeError):

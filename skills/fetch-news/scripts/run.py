@@ -6,8 +6,8 @@ import json
 from datetime import date
 from typing import Any
 
-from compass.engagement import Engagement, Task
-from compass.ingest.yahoo import YahooSource
+from fundapod.engagement import Engagement, Task
+from fundapod.ingest.yahoo import YahooSource
 
 
 async def run(

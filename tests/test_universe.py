@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from compass.universe import (
+from fundapod.universe import (
     ACTIVE_REGIONS,
     ALLOWED_EXCHANGES,
     CAP_BUCKETS,

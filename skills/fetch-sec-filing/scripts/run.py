@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from compass.engagement import Engagement, Task
-from compass.ingest.edgar import EdgarSource
-from compass.universe import ticker_region
+from fundapod.engagement import Engagement, Task
+from fundapod.ingest.edgar import EdgarSource
+from fundapod.universe import ticker_region
 
 
 async def run(

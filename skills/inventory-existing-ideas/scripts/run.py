@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from compass.engagement import Engagement, Task, engagements_root
+from fundapod.engagement import Engagement, Task, engagements_root
 
 
 MEMO_TYPE_RE = re.compile(r"memos/([^/]+)/")

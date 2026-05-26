@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from compass.skills import (
+from fundapod.skills import (
     _coerce_list,
     _parse_frontmatter,
     import_run_function,

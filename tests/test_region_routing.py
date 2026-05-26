@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from compass.engagement import Engagement, Task
-from compass.universe import ticker_region
+from fundapod.engagement import Engagement, Task
+from fundapod.universe import ticker_region
 
 
 def _load_skill_run(slug: str):
@@ -103,7 +103,7 @@ def test_buffett_pitch_for_akso_skips_sec_at_plan_time() -> None:
     path is reserved for edge cases (free-form tickers that default to
     US but turn out non-US, future region-conditional producers).
     """
-    from compass.planner import TEMPLATES
+    from fundapod.planner import TEMPLATES
     eng = Engagement(analyst_slug="preview", ticker="AKSO.OL", root=Path("__preview__"))
     tasks = TEMPLATES["buffett-pitch"](eng)
     ingest_ids = {t.id for t in tasks if t.stage == "ingest"}
@@ -123,7 +123,7 @@ def test_buffett_pitch_for_akso_skips_sec_at_plan_time() -> None:
 
 def test_buffett_pitch_for_nvda_plans_full_dag() -> None:
     """Sanity: US tickers get the full SEC + yfinance + Wikipedia spine."""
-    from compass.planner import TEMPLATES
+    from fundapod.planner import TEMPLATES
     eng = Engagement(analyst_slug="preview", ticker="NVDA", root=Path("__preview__"))
     tasks = TEMPLATES["buffett-pitch"](eng)
     ingest_ids = {t.id for t in tasks if t.stage == "ingest"}
@@ -141,7 +141,7 @@ def test_pitch_memo_for_akso_drops_sec_and_skips_analyze_segments() -> None:
     the Yahoo snapshot, so the gate + compose stages continue to make
     sense for an EU ticker.
     """
-    from compass.planner import TEMPLATES
+    from fundapod.planner import TEMPLATES
     eng = Engagement(analyst_slug="preview", ticker="AKSO.OL", root=Path("__preview__"))
     tasks = TEMPLATES["pitch-memo"](eng)
     ids = {t.id for t in tasks}
@@ -159,7 +159,7 @@ def test_pitch_memo_for_akso_drops_sec_and_skips_analyze_segments() -> None:
 
 
 def test_pitch_memo_for_nvda_keeps_full_dag() -> None:
-    from compass.planner import TEMPLATES
+    from fundapod.planner import TEMPLATES
     eng = Engagement(analyst_slug="preview", ticker="NVDA", root=Path("__preview__"))
     tasks = TEMPLATES["pitch-memo"](eng)
     ids = {t.id for t in tasks}
@@ -172,10 +172,10 @@ def test_dispatcher_marks_task_as_skipped_when_run_returns_skipped_reason() -> N
     flow through the dispatcher as status ``"skipped"`` (not ``"done"``)
     and emit a ``task_skipped`` event."""
     import asyncio as _aio
-    from compass.dispatcher import run_engagement
-    from compass.skills import SkillSpec
-    import compass.skills as skills_mod
-    import compass.agent_helper as ah
+    from fundapod.dispatcher import run_engagement
+    from fundapod.skills import SkillSpec
+    import fundapod.skills as skills_mod
+    import fundapod.agent_helper as ah
 
     # Use the real fetch-sec-filing skill against an EU ticker — that's
     # the exact path the user hit.
@@ -212,7 +212,7 @@ def test_skipped_dependency_does_not_block_downstream() -> None:
     tasks shouldn't block on it. Otherwise a single region-skip would
     halt the rest of the pipeline."""
     import asyncio as _aio
-    from compass.dispatcher import run_engagement
+    from fundapod.dispatcher import run_engagement
 
     import tempfile, os
     tmpdir = tempfile.mkdtemp()
@@ -258,9 +258,9 @@ def test_fetch_wikipedia_overview_writes_marker_when_not_found(
     eng = Engagement.open("AKSO.OL", analyst="warren-buffett")
 
     # Monkeypatch the network fetcher to return None — simulates a miss.
-    import compass.distill as distill
+    import fundapod.distill as distill
     monkeypatch.setattr(distill, "fetch_wikipedia_extract", lambda name, *, timeout=15.0: None)
-    # The skill imports the function from compass.distill, so patching the
+    # The skill imports the function from fundapod.distill, so patching the
     # source module is enough.
 
     run = _load_skill_run("fetch-wikipedia-overview")
@@ -290,7 +290,7 @@ def test_fetch_wikipedia_overview_writes_extract_when_found(
         "lifecycle services, and decarbonisation technologies to the "
         "offshore energy industry."
     )
-    import compass.distill as distill
+    import fundapod.distill as distill
     monkeypatch.setattr(distill, "fetch_wikipedia_extract",
                         lambda name, *, timeout=15.0: fake_extract)
 

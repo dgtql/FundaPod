@@ -14,7 +14,7 @@ block contributes one entry. Adding a new data source = dropping a new
 
 This is the foundation for two things:
 
-1. **Auto-ingest derivation** (``compass.planner.auto_ingest_tasks``):
+1. **Auto-ingest derivation** (``fundapod.planner.auto_ingest_tasks``):
    given a compose skill's ``needs:``, look up which producer satisfies
    each category and stamp out the right ingest tasks. The persona-pack
    factory uses this so a hired Munger/Lynch/Klarman gets a working
@@ -32,7 +32,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from compass.skills import SkillSpec, list_skills
+from fundapod.skills import SkillSpec, list_skills
 
 
 @dataclass

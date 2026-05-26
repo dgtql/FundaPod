@@ -35,9 +35,9 @@ from claude_agent_sdk import (
     query,
 )
 
-from compass.engagement import Engagement, Task
-from compass.skills import SkillSpec
-from compass.tools import make_tool_logger
+from fundapod.engagement import Engagement, Task
+from fundapod.skills import SkillSpec
+from fundapod.tools import make_tool_logger
 
 DEFAULT_MODEL = "claude-sonnet-4-6"
 
@@ -123,7 +123,7 @@ async def run_agent_skill(
     # Run the SDK loop in a worker thread with its own fresh asyncio loop.
     # Reason: when this helper is invoked from inside uvicorn's running
     # ProactorEventLoop on Windows, anyio's subprocess-spawn raises
-    # NotImplementedError. Same fix we already use in compass.llm — keep
+    # NotImplementedError. Same fix we already use in fundapod.llm — keep
     # the SDK isolated from whatever loop the caller is on.
     import asyncio
 

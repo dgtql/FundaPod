@@ -18,14 +18,14 @@ from __future__ import annotations
 import re
 from typing import Any, Callable
 
-from compass.analysts import list_analysts
-from compass.dispatcher import run_engagement
-from compass.engagement import (
+from fundapod.analysts import list_analysts
+from fundapod.dispatcher import run_engagement
+from fundapod.engagement import (
     DEFAULT_ANALYST_FALLBACK,
     DEFAULT_ANALYST_FOR_TICKER,
     Engagement,
 )
-from compass.planner import plan as plan_template
+from fundapod.planner import plan as plan_template
 
 
 # A "theme" engagement is keyed by a synthetic ``IDEA-<slug>`` rather than
@@ -122,7 +122,7 @@ async def run_memo_for_chat(
     # analyst record to read a persona from and the master agent should
     # write in its own voice anyway.
     if analyst_slug != HOUSE_ANALYST_SLUG:
-        from compass.analysts import get_analyst
+        from fundapod.analysts import get_analyst
         analyst = get_analyst(analyst_slug)
         if analyst and analyst.persona:
             engagement.persona = analyst.persona

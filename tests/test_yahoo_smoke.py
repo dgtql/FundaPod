@@ -10,7 +10,7 @@ import socket
 
 import pytest
 
-from compass.ingest.yahoo import YahooSource
+from fundapod.ingest.yahoo import YahooSource
 
 
 def _network_available() -> bool:

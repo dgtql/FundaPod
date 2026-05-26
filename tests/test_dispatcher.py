@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 
-from compass.dispatcher import _order_by_dependencies, run_engagement
-from compass.engagement import Engagement, Task
+from fundapod.dispatcher import _order_by_dependencies, run_engagement
+from fundapod.engagement import Engagement, Task
 
 
 @pytest.fixture
@@ -66,7 +66,7 @@ async def test_dispatcher_falls_back_to_universal_runner(
     # Patch the symbol where the dispatcher imports it (lazy import inside
     # ``_run_one_task`` resolves at call time, so patching the source module
     # is what takes effect).
-    import compass.agent_helper as ah
+    import fundapod.agent_helper as ah
     monkeypatch.setattr(ah, "run_agent_skill_default", stub_default_runner)
 
     # Buffett ships SKILL.md only — no scripts/run.py. Perfect probe.

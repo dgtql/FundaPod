@@ -14,7 +14,7 @@ import os
 
 import pytest
 
-from compass.ingest.edgar import EdgarSource
+from fundapod.ingest.edgar import EdgarSource
 
 
 def _sec_creds_available() -> bool:

@@ -1,6 +1,6 @@
 """My Universe — the PM's personal watchlist of tickers.
 
-A small, mutable subset of the read-only US universe (``compass.universe``).
+A small, mutable subset of the read-only US universe (``fundapod.universe``).
 The PM picks tickers from the catalog and adds them here; the watchlist
 becomes the working set for hiring analysts, opening engagements, and
 running templates.
@@ -113,7 +113,7 @@ def add_ticker(
     """Add ``ticker`` to the watchlist. No-op if already present.
 
     When ``validate_against_universe`` is True (default), the ticker must
-    exist in ``compass/data/universe/us-tickers.json``. Set False for tests
+    exist in ``fundapod/data/universe/us-tickers.json``. Set False for tests
     or for adding unlisted symbols.
     """
     upper = ticker.strip().upper()
@@ -121,16 +121,16 @@ def add_ticker(
         raise ValueError("ticker is required")
 
     if validate_against_universe:
-        from compass.universe import load_universe  # local import: avoids cycle
+        from fundapod.universe import load_universe  # local import: avoids cycle
         universe = load_universe()
         if universe is None:
             raise RuntimeError(
-                "universe seed missing — run `compass refresh-universe` first."
+                "universe seed missing — run `fundapod refresh-universe` first."
             )
         if not any(t.ticker == upper for t in universe.tickers):
             raise ValueError(
                 f"{upper} is not in the universe. "
-                f"Run `compass universe --query {upper.lower()}` to check spelling."
+                f"Run `fundapod universe --query {upper.lower()}` to check spelling."
             )
 
     wl = load_watchlist(path=path)
@@ -169,7 +169,7 @@ def hydrate(watchlist: Watchlist) -> list[dict[str, Any]]:
     Missing universe entries (e.g. after refreshing and a ticker was
     delisted) still get a row with `ticker` + `added_at` only.
     """
-    from compass.universe import load_universe
+    from fundapod.universe import load_universe
 
     universe = load_universe()
     by_ticker: dict[str, dict[str, Any]] = {}

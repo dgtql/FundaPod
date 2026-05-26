@@ -68,7 +68,7 @@ def fetch_wikipedia_extract(name: str, *, timeout: float = 15.0) -> str | None:
             headers={
                 # Wikipedia asks API consumers to identify themselves so
                 # they can contact us if our usage pattern misbehaves.
-                "User-Agent": "Compass/0.1 (compass-research; zhudi2825@gmail.com)",
+                "User-Agent": "Compass/0.1 (fundapod-research; zhudi2825@gmail.com)",
             },
         )
         r.raise_for_status()
@@ -172,7 +172,7 @@ def _distill_sync(
 ) -> str:
     """Worker-thread entry — runs the SDK loop on a fresh asyncio loop.
 
-    Mirrors :func:`compass.llm._generate_reply_sync`'s shape (Windows
+    Mirrors :func:`fundapod.llm._generate_reply_sync`'s shape (Windows
     proactor + uvicorn loop interaction means the SDK has to run on its
     own loop in a thread).
 
@@ -247,7 +247,7 @@ def _distill_sync(
 
 def _resolve_claude_cli() -> str | None:
     """Resolve the ``claude`` CLI path so the SDK doesn't lose it under
-    uvicorn's worker PATH. Same probe order as :mod:`compass.llm`."""
+    uvicorn's worker PATH. Same probe order as :mod:`fundapod.llm`."""
     for nm in ("claude", "claude.exe", "claude.cmd"):
         p = shutil.which(nm)
         if p:
@@ -313,7 +313,7 @@ async def distill_skill_from_name(
     _emit({"type": "wiki_done", "chars": len(wiki)})
 
     # Load the Buffett SKILL.md body as the shape template.
-    from compass.skills import load_skill
+    from fundapod.skills import load_skill
     buffett = load_skill("buffett")
 
     _emit({"type": "author_start", "model": "claude-sonnet-4-6"})

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from compass.engagement import Engagement, Task
+from fundapod.engagement import Engagement, Task
 
 
 def _has_evidence(engagement: Engagement) -> list[str]:

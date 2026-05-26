@@ -3,14 +3,14 @@
 Slice-18 rewrite. The old ask/fetch/summarize/research/evidence command
 set is gone; the new surface is built around engagements:
 
-    compass plan <TICKER> <template> [--analyst ...]
-    compass run  <TICKER> [<template>] [--analyst ...] [--phase ...]
-    compass status <TICKER> [--analyst ...]
-    compass skills           # list discovered skills
-    compass templates        # list known planner templates
-    compass engagements      # list materialized engagements
-    compass serve            # start the FastAPI app (web UI in slice 19)
-    compass ask "<prompt>"   # back-compat smoke test (one-shot Claude call)
+    fundapod plan <TICKER> <template> [--analyst ...]
+    fundapod run  <TICKER> [<template>] [--analyst ...] [--phase ...]
+    fundapod status <TICKER> [--analyst ...]
+    fundapod skills           # list discovered skills
+    fundapod templates        # list known planner templates
+    fundapod engagements      # list materialized engagements
+    fundapod serve            # start the FastAPI app (web UI in slice 19)
+    fundapod ask "<prompt>"   # back-compat smoke test (one-shot Claude call)
 """
 
 from __future__ import annotations
@@ -23,14 +23,14 @@ from pathlib import Path
 import typer
 from dotenv import load_dotenv
 
-from compass import __version__
-from compass.dispatcher import run_engagement
-from compass.engagement import (
+from fundapod import __version__
+from fundapod.dispatcher import run_engagement
+from fundapod.engagement import (
     DEFAULT_ANALYST_FALLBACK,
     Engagement,
     list_engagements,
 )
-from compass.universe import (
+from fundapod.universe import (
     ALLOWED_EXCHANGES,
     CAP_BUCKET_LABELS,
     GICS_SECTORS,
@@ -41,14 +41,14 @@ from compass.universe import (
     refresh as refresh_universe,
     universe_path,
 )
-from compass.planner import list_templates, plan as plan_template
-from compass.skills import list_skills
+from fundapod.planner import list_templates, plan as plan_template
+from fundapod.skills import list_skills
 
 load_dotenv()
 
 
 app = typer.Typer(
-    name="compass",
+    name="fundapod",
     help="Compass — your AI analyst team.",
     no_args_is_help=True,
     add_completion=False,
@@ -85,7 +85,7 @@ def plan(
     ticker: str = typer.Argument(..., help="Ticker (e.g. NVDA, SOC)."),
     template: str = typer.Argument(
         ...,
-        help="Template name. Use `compass templates` to list.",
+        help="Template name. Use `fundapod templates` to list.",
     ),
     analyst: str = typer.Option(
         None,
@@ -143,10 +143,10 @@ def run_cmd(
 
     Examples:
 
-        compass run NVDA pitch-memo
-        compass run SOC pitch-memo --analyst david-park
-        compass run NVDA --phase compose
-        compass run NVDA --only ingest-10k,ingest-snapshot
+        fundapod run NVDA pitch-memo
+        fundapod run SOC pitch-memo --analyst david-park
+        fundapod run NVDA --phase compose
+        fundapod run NVDA --only ingest-10k,ingest-snapshot
     """
     engagement = Engagement.open(ticker, analyst=analyst)
     if template:
@@ -165,7 +165,7 @@ def run_cmd(
         )
     if not engagement.tasks_path.exists():
         typer.secho(
-            "No tasks.json yet. Pass a template name, or `compass plan` first.",
+            "No tasks.json yet. Pass a template name, or `fundapod plan` first.",
             fg=typer.colors.RED,
             err=True,
         )
@@ -260,7 +260,7 @@ def engagements() -> None:
     """List engagements on disk (newest first)."""
     items = list_engagements()
     if not items:
-        typer.secho("No engagements yet. Try `compass run NVDA pitch-memo`.", fg=typer.colors.YELLOW)
+        typer.secho("No engagements yet. Try `fundapod run NVDA pitch-memo`.", fg=typer.colors.YELLOW)
         return
     typer.echo(f"{'ANALYST':<16} {'TICKER':<8} {'BRIEF':<6} {'TASKS':<6} PATH")
     for e in items:
@@ -290,9 +290,9 @@ def refresh_universe_cmd(
 ) -> None:
     """Re-fetch the US ticker universe from SEC and write the seed JSON.
 
-    The output lands at ``compass/data/universe/us-tickers.json`` and is
+    The output lands at ``fundapod/data/universe/us-tickers.json`` and is
     consumed by the FastAPI ``/api/universe`` endpoint plus the
-    ``compass universe`` listing.
+    ``fundapod universe`` listing.
 
     Requires ``COMPASS_SEC_USER_NAME`` and ``COMPASS_SEC_USER_EMAIL`` to be
     set (SEC requires a User-Agent on every request).
@@ -336,13 +336,13 @@ def universe(
     query: str = typer.Option(None, "--query", "-q", help="Ranked search on ticker / name."),
     limit: int = typer.Option(40, "--limit", "-n", help="Max rows to show."),
 ) -> None:
-    """List the US ticker universe. Run `compass refresh-universe` first."""
-    from compass.universe import filter_tickers
+    """List the US ticker universe. Run `fundapod refresh-universe` first."""
+    from fundapod.universe import filter_tickers
 
     loaded = load_universe()
     if loaded is None:
         typer.secho(
-            "No universe seed yet. Run `compass refresh-universe` first.",
+            "No universe seed yet. Run `fundapod refresh-universe` first.",
             fg=typer.colors.YELLOW,
         )
         sys.exit(2)
@@ -415,7 +415,7 @@ def enrich_universe_cmd(
 @app.command()
 def regions() -> None:
     """List supported regions."""
-    from compass.universe import REGIONS
+    from fundapod.universe import REGIONS
 
     for r in REGIONS:
         typer.echo(r)
@@ -443,7 +443,7 @@ def serve(
     import uvicorn
 
     typer.echo(f"Compass API starting at http://{host}:{port}")
-    uvicorn.run("compass.api:app", host=host, port=port, reload=reload)
+    uvicorn.run("fundapod.api:app", host=host, port=port, reload=reload)
 
 
 @app.command()
@@ -487,20 +487,20 @@ def chat(
 ) -> None:
     """Test the same chat path the UI uses, but from the terminal.
 
-    Uses `compass.llm.generate_reply` — the exact function the FastAPI
+    Uses `fundapod.llm.generate_reply` — the exact function the FastAPI
     chat endpoint calls — so if this works, the UI's chat will too. Auth
     is OAuth-only (reads ~/.claude/.credentials.json).
 
     One-shot mode:
-        compass chat "Hi"
-        compass chat --analyst maria-chen "thoughts on NVDA today?"
+        fundapod chat "Hi"
+        fundapod chat --analyst maria-chen "thoughts on NVDA today?"
 
     Interactive REPL (omit the message):
-        compass chat
-        compass chat --analyst maria-chen
+        fundapod chat
+        fundapod chat --analyst maria-chen
     """
-    from compass.chats import Session as ChatSession, Message as ChatMessage
-    from compass.llm import generate_reply, OAuthUnavailable
+    from fundapod.chats import Session as ChatSession, Message as ChatMessage
+    from fundapod.llm import generate_reply, OAuthUnavailable
 
     owner_key = analyst or "master"
     thinking = "extended" if extended_thinking else "standard"

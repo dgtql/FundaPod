@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "compass-research"
+name = "fundapod"
 version = "0.1.0"
 description = "AI analyst pod for portfolio managers. Distilled investor personas, knowledge-graph second brain, idea generation."
 readme = "README.md"
@@ -39,21 +39,21 @@ dev = [
 ]
 
 [project.scripts]
-compass = "compass.cli:app"
+compass = "fundapod.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/dgtql/compass"
-Repository = "https://github.com/dgtql/compass"
-Issues = "https://github.com/dgtql/compass/issues"
+Homepage = "https://github.com/dgtql/FundaPod"
+Repository = "https://github.com/dgtql/FundaPod"
+Issues = "https://github.com/dgtql/FundaPod/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["compass"]
+packages = ["fundapod"]
 
 # Universe seed JSON and any future bundled data are package data, not
 # excluded source. The default hatch behaviour ships everything under
-# `compass/`, but we declare it explicitly to keep it stable.
+# `fundapod/`, but we declare it explicitly to keep it stable.
 [tool.hatch.build.targets.wheel.force-include]
-"compass/data" = "compass/data"
+"fundapod/data" = "fundapod/data"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

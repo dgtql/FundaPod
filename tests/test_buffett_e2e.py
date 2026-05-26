@@ -35,7 +35,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     # Re-import the app under the new env so engagements_root() / analysts_path()
     # resolve under tmp_path. The app module reads env at request time, so a
     # fresh client is enough.
-    from compass.api import app
+    from fundapod.api import app
     return TestClient(app)
 
 
@@ -88,8 +88,8 @@ def test_buffett_pack_workflows_all_map_to_real_templates(client: TestClient) ->
 
 def test_buffett_pitch_template_compose_is_one_task() -> None:
     """The compose phase collapses to one ``buffett`` task (not 5 section drafts)."""
-    from compass.engagement import Engagement
-    from compass.planner import plan
+    from fundapod.engagement import Engagement
+    from fundapod.planner import plan
     eng = Engagement.open("NVDA", analyst="warren-buffett")
     tasks = plan(eng, "buffett-pitch")
 
@@ -104,7 +104,7 @@ def test_buffett_pitch_template_compose_is_one_task() -> None:
 
 def test_buffett_skill_loads_with_inferred_runner() -> None:
     """SKILL.md-only skill: no run.py, but loader infers ``runner: agent``."""
-    from compass.skills import load_skill
+    from fundapod.skills import load_skill
     spec = load_skill("buffett")
     assert spec.runner == "agent"
     assert "Read" in spec.allowed_tools  # default when frontmatter omits Read
@@ -120,7 +120,7 @@ def test_buffett_skill_loads_with_inferred_runner() -> None:
 
 def test_buffett_reference_files_all_readable() -> None:
     """The eight Buffett reference files exist on disk for the agent to Read."""
-    from compass.skills import load_skill
+    from fundapod.skills import load_skill
     spec = load_skill("buffett")
     refs = list(spec.references_dir.glob("*.md"))
     assert len(refs) == 8, f"expected 8 reference files, found {[r.name for r in refs]}"
@@ -148,9 +148,9 @@ async def test_dispatcher_routes_buffett_through_universal_runner(
     ``run_agent_skill_default`` invoked with the right SkillSpec + Task.
     """
     monkeypatch.setenv("COMPASS_DATA_DIR", str(tmp_path))
-    from compass.dispatcher import run_engagement
-    from compass.engagement import Engagement
-    from compass.planner import plan
+    from fundapod.dispatcher import run_engagement
+    from fundapod.engagement import Engagement
+    from fundapod.planner import plan
 
     eng = Engagement.open("NVDA", analyst="warren-buffett")
     tasks = plan(eng, "buffett-pitch")
@@ -172,7 +172,7 @@ async def test_dispatcher_routes_buffett_through_universal_runner(
         captured["needs"] = list(spec.needs)
         return {"artifact": task.artifact_path, "skill": spec.slug}
 
-    import compass.agent_helper as ah
+    import fundapod.agent_helper as ah
     monkeypatch.setattr(ah, "run_agent_skill_default", stub_default_runner)
 
     summary = await run_engagement(eng)

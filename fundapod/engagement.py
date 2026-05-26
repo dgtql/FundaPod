@@ -47,7 +47,7 @@ from typing import Any
 PHASES: tuple[str, ...] = ("setup", "ingest", "analyze", "compose", "maintain")
 
 # Default analyst → ticker mapping (mirrors the mock-data assignments so
-# `compass run NVDA pitch-memo` resolves without an explicit --analyst
+# `fundapod run NVDA pitch-memo` resolves without an explicit --analyst
 # flag). Override per-call with --analyst.
 DEFAULT_ANALYST_FOR_TICKER: dict[str, str] = {
     "NVDA": "maria-chen",
@@ -265,7 +265,7 @@ def _publish_event(analyst: str, ticker: str, event: dict[str, Any]) -> None:
     """Best-effort broadcast. Import is lazy/local so engagement.py keeps
     its lean import surface (tests, CLI tools that don't need pub/sub)."""
     try:
-        from compass.events import publish
+        from fundapod.events import publish
         publish(analyst, ticker, event)
     except Exception:  # noqa: BLE001
         pass

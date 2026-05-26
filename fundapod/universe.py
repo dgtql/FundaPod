@@ -3,15 +3,15 @@
 The seed source is the SEC's authoritative ticker file
 (``company_tickers_exchange.json``), which lists every US filer with their
 CIK, ticker, exchange, and registered name. The CIK is what
-``compass.ingest.edgar`` already needs to fetch filings, so this file is
+``fundapod.ingest.edgar`` already needs to fetch filings, so this file is
 the right primary source for everything downstream.
 
 Layout on disk::
 
-    compass/data/universe/us-tickers.json
+    fundapod/data/universe/us-tickers.json
 
 The file is shipped with the package so ``pip install`` is self-sufficient.
-``compass refresh-universe`` re-fetches and (optionally) enriches with
+``fundapod refresh-universe`` re-fetches and (optionally) enriches with
 yfinance to backfill sector / industry / market-cap fields.
 
 Schema (one record per ticker)::
@@ -44,7 +44,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
-import compass
+import fundapod
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -55,7 +55,7 @@ SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 REGIONS: tuple[str, ...] = ("US", "EU")
 
 # Which regions have data. EU is hand-curated (no equivalent of the SEC's
-# authoritative file — see ``compass/data/universe/eu-tickers.json``).
+# authoritative file — see ``fundapod/data/universe/eu-tickers.json``).
 ACTIVE_REGIONS: tuple[str, ...] = ("US", "EU")
 
 
@@ -262,9 +262,9 @@ def normalize_sector(yahoo_sector: str | None) -> str | None:
 
 def universe_path() -> Path:
     """Where the US seed JSON lives. Kept under the old name so existing
-    callers (``compass refresh-universe``, tests) don't break.
+    callers (``fundapod refresh-universe``, tests) don't break.
     """
-    base = Path(compass.__file__).resolve().parent
+    base = Path(fundapod.__file__).resolve().parent
     return base / "data" / "universe" / "us-tickers.json"
 
 
@@ -272,7 +272,7 @@ def eu_universe_path() -> Path:
     """Where the EU seed JSON lives. Hand-curated — no equivalent of the
     SEC's authoritative file for European exchanges.
     """
-    base = Path(compass.__file__).resolve().parent
+    base = Path(fundapod.__file__).resolve().parent
     return base / "data" / "universe" / "eu-tickers.json"
 
 
@@ -545,7 +545,7 @@ def load_universe(*, path: Path | None = None) -> Universe | None:
 
 
 # ---------------------------------------------------------------------------
-# High-level pipeline used by `compass refresh-universe`
+# High-level pipeline used by `fundapod refresh-universe`
 # ---------------------------------------------------------------------------
 
 
@@ -594,7 +594,7 @@ def enrich_existing(
     """
     universe = load_universe()
     if universe is None:
-        raise RuntimeError("no universe seed yet — run `compass refresh-universe` first.")
+        raise RuntimeError("no universe seed yet — run `fundapod refresh-universe` first.")
     pending = [t for t in universe.tickers if t.cap_bucket is None][start:]
     if limit is not None:
         pending = pending[:limit]

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from compass.engagement import Engagement, Task
-from compass.planner import plan, list_templates
+from fundapod.engagement import Engagement, Task
+from fundapod.planner import plan, list_templates
 
 
 _KEYWORD_TO_TEMPLATE: list[tuple[tuple[str, ...], str]] = [

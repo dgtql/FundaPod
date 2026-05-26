@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import pytest
 
-from compass.chats import (
+from fundapod.chats import (
     append_message,
     create_session,
     create_task,

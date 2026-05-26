@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from compass.analysts import (
+from fundapod.analysts import (
     Analyst,
     AnalystStats,
     Roster,
@@ -77,7 +77,7 @@ def test_pick_color_deterministic() -> None:
 
 def test_create_persists_to_disk(data_dir, monkeypatch) -> None:
     # Bypass universe validation — tests don't need the seed.
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     analyst = create_analyst(
         name="Maria Chen",
         sector="Information Technology",
@@ -98,7 +98,7 @@ def test_create_persists_to_disk(data_dir, monkeypatch) -> None:
 
 
 def test_create_assigns_unique_slugs(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     a = create_analyst(name="Maria Chen", sector="Information Technology")
     b = create_analyst(name="Maria Chen", sector="Information Technology")
     assert a.slug == "maria-chen"
@@ -116,11 +116,11 @@ def test_create_rejects_empty_name(data_dir) -> None:
 
 
 def test_create_validates_coverage_against_universe(data_dir, monkeypatch) -> None:
-    from compass.universe import Ticker, Universe
+    from fundapod.universe import Ticker, Universe
     fake = Universe(as_of="x", region="US", source="test", tickers=[
         Ticker(cik=1, ticker="NVDA", name="Nvidia", exchange="NASDAQ"),
     ])
-    monkeypatch.setattr("compass.universe.load_universe", lambda: fake)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: fake)
 
     # NVDA is in the fake universe → ok.
     create_analyst(name="Maria", sector="Information Technology", coverage=["NVDA"])
@@ -130,7 +130,7 @@ def test_create_validates_coverage_against_universe(data_dir, monkeypatch) -> No
 
 
 def test_create_skips_validation_when_universe_missing_and_validate_off(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     a = create_analyst(
         name="Maria",
         sector="Information Technology",
@@ -141,7 +141,7 @@ def test_create_skips_validation_when_universe_missing_and_validate_off(data_dir
 
 
 def test_create_normalizes_coverage(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     a = create_analyst(
         name="Maria",
         sector="Information Technology",
@@ -152,7 +152,7 @@ def test_create_normalizes_coverage(data_dir, monkeypatch) -> None:
 
 
 def test_list_returns_roster(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     create_analyst(name="Maria Chen", sector="Information Technology")
     create_analyst(name="David Park", sector="Energy")
     items = list_analysts()
@@ -160,21 +160,21 @@ def test_list_returns_roster(data_dir, monkeypatch) -> None:
 
 
 def test_get_returns_analyst_or_none(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     create_analyst(name="Maria Chen", sector="Information Technology")
     assert get_analyst("maria-chen") is not None
     assert get_analyst("nobody") is None
 
 
 def test_delete_removes(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     create_analyst(name="Maria Chen", sector="Information Technology")
     delete_analyst("maria-chen")
     assert get_analyst("maria-chen") is None
 
 
 def test_delete_is_idempotent(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     roster = delete_analyst("nobody")
     assert roster.analysts == []
 
@@ -183,18 +183,18 @@ def test_delete_is_idempotent(data_dir, monkeypatch) -> None:
 
 
 def test_update_coverage_replaces(data_dir, monkeypatch) -> None:
-    from compass.universe import Ticker, Universe
+    from fundapod.universe import Ticker, Universe
     fake = Universe(as_of="x", region="US", source="test", tickers=[
         Ticker(cik=1, ticker="NVDA", name="Nvidia", exchange="NASDAQ"),
         Ticker(cik=2, ticker="AMD",  name="AMD",    exchange="NASDAQ"),
     ])
-    monkeypatch.setattr("compass.universe.load_universe", lambda: fake)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: fake)
     create_analyst(name="Maria", sector="Information Technology", coverage=["NVDA"])
     updated = update_analyst_coverage("maria", ["NVDA", "AMD"])
     assert updated.coverage == ["NVDA", "AMD"]
 
 
 def test_update_coverage_unknown_analyst_raises(data_dir, monkeypatch) -> None:
-    monkeypatch.setattr("compass.universe.load_universe", lambda: None)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: None)
     with pytest.raises(ValueError, match="analyst not found"):
         update_analyst_coverage("nobody", ["NVDA"], validate=False)

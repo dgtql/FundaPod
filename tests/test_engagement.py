@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from compass.engagement import Engagement, Task, resolve_analyst
+from fundapod.engagement import Engagement, Task, resolve_analyst
 
 
 def test_engagement_open_materializes_layout(tmp_path, monkeypatch) -> None:

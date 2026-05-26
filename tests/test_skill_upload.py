@@ -15,14 +15,14 @@ from fastapi.testclient import TestClient
 
 @pytest.fixture
 def client() -> TestClient:
-    from compass.api import app
+    from fundapod.api import app
     return TestClient(app)
 
 
 @pytest.fixture
 def cleanup_slug():
     """Tracks skill slugs created during a test and removes them after."""
-    from compass.skills import SKILLS_DIR
+    from fundapod.skills import SKILLS_DIR
     created: list[str] = []
 
     def _track(slug: str) -> str:
@@ -81,7 +81,7 @@ def test_upload_rejects_existing_without_overwrite(client: TestClient, cleanup_s
 
 
 def test_upload_with_references_lands_on_disk(client: TestClient, cleanup_slug) -> None:
-    from compass.skills import SKILLS_DIR
+    from fundapod.skills import SKILLS_DIR
     slug = cleanup_slug("test-upload-refs")
     content = (
         "---\n"
@@ -132,7 +132,7 @@ def test_upload_with_broken_frontmatter_rolls_back(
     client: TestClient, cleanup_slug,
 ) -> None:
     """If the loader can't parse the uploaded SKILL.md, the dir is removed."""
-    from compass.skills import SKILLS_DIR
+    from fundapod.skills import SKILLS_DIR
     slug = cleanup_slug("test-upload-broken")
     # No frontmatter delimiter at all — load_skill still succeeds but returns
     # an empty body. To trigger a real failure we need to test with content
@@ -167,7 +167,7 @@ def test_uploaded_skill_appears_in_get_listing(client: TestClient, cleanup_slug)
 @pytest.fixture
 def cleanup_pack():
     """Removes packs/<slug>.json after a test creates it."""
-    from compass.packs import PACKS_DIR
+    from fundapod.packs import PACKS_DIR
     created: list[str] = []
 
     def _track(pack_id: str) -> str:
@@ -187,8 +187,8 @@ def test_upload_with_pack_creates_pack_manifest(
 ) -> None:
     """Uploading with ``pack`` writes packs/<slug>.json and registers the
     template — exactly the path the distill flow uses to make a person hireable."""
-    from compass.packs import PACKS_DIR, get_pack
-    from compass.planner import TEMPLATES
+    from fundapod.packs import PACKS_DIR, get_pack
+    from fundapod.planner import TEMPLATES
     slug = cleanup_slug("test-persona-munger")
     cleanup_pack("test-persona-munger")
 
@@ -260,7 +260,7 @@ def test_upload_with_pack_makes_persona_hireable(
     assert analyst["default_template"] == f"{slug}-pitch"
 
     # Clean up the analyst (otherwise it accumulates in data/analysts.json).
-    from compass.analysts import delete_analyst as _delete
+    from fundapod.analysts import delete_analyst as _delete
     _delete(analyst["slug"])
 
 
@@ -268,8 +268,8 @@ def test_persona_template_planning_uses_the_skill(
     client: TestClient, cleanup_slug, cleanup_pack,
 ) -> None:
     """The auto-registered template puts the persona skill at compose phase."""
-    from compass.planner import plan
-    from compass.engagement import Engagement
+    from fundapod.planner import plan
+    from fundapod.engagement import Engagement
 
     slug = cleanup_slug("test-persona-template")
     cleanup_pack("test-persona-template")

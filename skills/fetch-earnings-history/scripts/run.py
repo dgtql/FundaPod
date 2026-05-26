@@ -9,7 +9,7 @@ from typing import Any
 
 import yfinance as yf
 
-from compass.engagement import Engagement, Task
+from fundapod.engagement import Engagement, Task
 
 
 def _df_to_records(df) -> list[dict[str, Any]]:

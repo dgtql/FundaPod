@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from compass.engagement import Engagement
-from compass.planner import list_templates, plan
+from fundapod.engagement import Engagement
+from fundapod.planner import list_templates, plan
 
 
 @pytest.fixture

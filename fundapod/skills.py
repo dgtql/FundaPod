@@ -24,11 +24,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Awaitable
 
-import compass
+import fundapod
 
 # Repo root → ``skills/`` directory. Works in editable installs; revisit
 # packaging when we ship via PyPI.
-SKILLS_DIR: Path = Path(compass.__file__).resolve().parent.parent / "skills"
+SKILLS_DIR: Path = Path(fundapod.__file__).resolve().parent.parent / "skills"
 
 
 @dataclass
@@ -197,7 +197,7 @@ def load_skill(slug: str) -> SkillSpec:
 # ---------------------------------------------------------------------------
 
 # Type alias kept loose — Engagement/Task imported at call sites to avoid a
-# circular import with compass.engagement.
+# circular import with fundapod.engagement.
 RunFn = Callable[..., Awaitable[dict[str, Any]]]
 
 
@@ -207,7 +207,7 @@ def import_run_function(spec: SkillSpec) -> RunFn:
         raise FileNotFoundError(
             f"skill '{spec.slug}' has no scripts/run.py — cannot dispatch."
         )
-    module_name = f"compass_skill_{spec.slug.replace('-', '_')}"
+    module_name = f"fundapod_skill_{spec.slug.replace('-', '_')}"
     loader = importlib.util.spec_from_file_location(module_name, spec.run_py)
     if loader is None or loader.loader is None:
         raise ImportError(f"could not load run.py for skill {spec.slug}")

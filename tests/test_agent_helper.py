@@ -12,14 +12,14 @@ from pathlib import Path
 
 import pytest
 
-from compass.agent_helper import (
+from fundapod.agent_helper import (
     _CATEGORY_GLOBS,
     _build_default_user_prompt,
     _resolve_needs,
     _resolve_output,
 )
-from compass.engagement import Engagement, Task
-from compass.skills import SkillSpec
+from fundapod.engagement import Engagement, Task
+from fundapod.skills import SkillSpec
 
 
 @pytest.fixture

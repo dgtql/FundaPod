@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from compass.agent_helper import run_agent_skill
-from compass.engagement import Engagement, Task
-from compass.skills import load_skill
+from fundapod.agent_helper import run_agent_skill
+from fundapod.engagement import Engagement, Task
+from fundapod.skills import load_skill
 
 
 _MEMO_TITLE = {

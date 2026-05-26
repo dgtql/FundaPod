@@ -21,7 +21,7 @@ import re
 from datetime import date, datetime, timezone
 from typing import Callable
 
-from compass.engagement import Engagement, Task
+from fundapod.engagement import Engagement, Task
 
 TEMPLATES: dict[str, Callable[[Engagement], list[Task]]] = {}
 
@@ -68,9 +68,9 @@ def auto_ingest_tasks(
     """
     # Lazy imports — keep planner.py importable in contexts where the
     # data-source registry / skill loader haven't been initialized yet.
-    from compass.data_sources import find_producer
-    from compass.skills import load_skill
-    from compass.universe import ticker_region
+    from fundapod.data_sources import find_producer
+    from fundapod.skills import load_skill
+    from fundapod.universe import ticker_region
 
     try:
         compose = load_skill(compose_skill_slug)
@@ -211,7 +211,7 @@ def _make_persona_pitch_template(skill_slug: str, person_name: str = ""):
     display = person_name or skill_slug
 
     def _pitch(engagement: Engagement) -> list[Task]:
-        from compass.skills import load_skill
+        from fundapod.skills import load_skill
 
         t = engagement.ticker
         tasks: list[Task] = []
@@ -354,7 +354,7 @@ def _autoregister_pack_templates() -> None:
     already registered above and aren't overwritten.
     """
     try:
-        from compass.packs import list_packs
+        from fundapod.packs import list_packs
     except Exception:  # noqa: BLE001 — packs module optional during early bootstrap
         return
     for pack in list_packs():
@@ -409,7 +409,7 @@ def inspect_template(name: str, *, ticker: str = "TICKER") -> dict:
     if name not in TEMPLATES:
         raise KeyError(f"unknown template: {name}")
     from pathlib import Path
-    from compass.engagement import PHASES
+    from fundapod.engagement import PHASES
     stub_root = Path("__preview__") / "preview-analyst" / ticker
     eng = Engagement(
         analyst_slug="preview-analyst", ticker=ticker, root=stub_root,

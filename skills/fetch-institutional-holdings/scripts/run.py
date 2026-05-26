@@ -9,8 +9,8 @@ from typing import Any
 
 import yfinance as yf
 
-from compass.engagement import Engagement, Task
-from compass.universe import ticker_region
+from fundapod.engagement import Engagement, Task
+from fundapod.universe import ticker_region
 
 
 def _row_to_dict(row) -> dict[str, Any]:

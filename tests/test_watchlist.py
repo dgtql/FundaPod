@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from compass.watchlist import (
+from fundapod.watchlist import (
     Watchlist,
     WatchlistEntry,
     add_ticker,
@@ -78,16 +78,16 @@ def test_note_persists(wl_path) -> None:
 def test_add_validates_against_universe(wl_path, monkeypatch) -> None:
     """When validate_against_universe is True, unknown tickers should raise."""
     # Patch load_universe to return a tiny universe.
-    from compass.universe import Ticker, Universe
+    from fundapod.universe import Ticker, Universe
     fake = Universe(
         as_of="2026-05-13",
         region="US",
         source="test",
         tickers=[Ticker(cik=1, ticker="NVDA", name="Nvidia", exchange="NASDAQ")],
     )
-    monkeypatch.setattr("compass.universe.load_universe", lambda: fake)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: fake)
     # Re-import the watchlist module's reference too (it does local import).
-    import compass.watchlist as wlmod
+    import fundapod.watchlist as wlmod
     monkeypatch.setattr(wlmod, "_now_iso", lambda: "2026-05-13T00:00:00Z")
 
     add_ticker("NVDA")  # ok — in universe
@@ -96,7 +96,7 @@ def test_add_validates_against_universe(wl_path, monkeypatch) -> None:
 
 
 def test_hydrate_combines_watchlist_with_universe(wl_path, monkeypatch) -> None:
-    from compass.universe import Ticker, Universe
+    from fundapod.universe import Ticker, Universe
     fake = Universe(
         as_of="2026-05-13",
         region="US",
@@ -106,7 +106,7 @@ def test_hydrate_combines_watchlist_with_universe(wl_path, monkeypatch) -> None:
             Ticker(cik=2, ticker="SOC",  name="Sable",   exchange="NYSE",   sector="Energy", cap_bucket="mid"),
         ],
     )
-    monkeypatch.setattr("compass.universe.load_universe", lambda: fake)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: fake)
 
     save_watchlist(Watchlist(
         as_of="2026-05-13T00:00:00Z",
@@ -124,9 +124,9 @@ def test_hydrate_combines_watchlist_with_universe(wl_path, monkeypatch) -> None:
 
 
 def test_hydrate_handles_ticker_not_in_universe(wl_path, monkeypatch) -> None:
-    from compass.universe import Universe
+    from fundapod.universe import Universe
     fake = Universe(as_of="2026-05-13", region="US", source="test", tickers=[])
-    monkeypatch.setattr("compass.universe.load_universe", lambda: fake)
+    monkeypatch.setattr("fundapod.universe.load_universe", lambda: fake)
 
     save_watchlist(Watchlist(
         as_of="2026-05-13T00:00:00Z",

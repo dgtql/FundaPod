@@ -45,10 +45,10 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from compass.engagement import engagements_root
+from fundapod.engagement import engagements_root
 
 # Theme engagements use ``IDEA-…`` keys filed under the ``house`` analyst —
-# see ``compass.chat_skills``. They're rendered as ``theme`` nodes (purple),
+# see ``fundapod.chat_skills``. They're rendered as ``theme`` nodes (purple),
 # not ticker nodes, and the ``house`` analyst itself is hidden from the
 # graph (it's a synthetic owner, not a real persona).
 THEME_KEY_PREFIX = "IDEA-"

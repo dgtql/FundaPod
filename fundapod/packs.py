@@ -18,11 +18,11 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-import compass
+import fundapod
 
 
-# Repo root → ``packs/`` directory. Mirrors ``compass.skills.SKILLS_DIR``.
-PACKS_DIR: Path = Path(compass.__file__).resolve().parent.parent / "packs"
+# Repo root → ``packs/`` directory. Mirrors ``fundapod.skills.SKILLS_DIR``.
+PACKS_DIR: Path = Path(fundapod.__file__).resolve().parent.parent / "packs"
 
 
 @dataclass
@@ -30,7 +30,7 @@ class PackWorkflow:
     """One named pipeline a pack exposes, surfaced as a chat chip.
 
     ``command`` is the planner template slug — must exist in
-    :mod:`compass.planner`. ``name`` is the chip label; ``description``
+    :mod:`fundapod.planner`. ``name`` is the chip label; ``description``
     is the tooltip / explainer.
     """
 

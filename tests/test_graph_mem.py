@@ -1,10 +1,10 @@
-"""Tests for compass.graph_mem — the knowledge-graph derivation."""
+"""Tests for fundapod.graph_mem — the knowledge-graph derivation."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from compass.graph_mem import build_graph
+from fundapod.graph_mem import build_graph
 
 
 def _write_memo(root: Path, analyst: str, eng_key: str, memo_type: str, name: str, body: str) -> Path:

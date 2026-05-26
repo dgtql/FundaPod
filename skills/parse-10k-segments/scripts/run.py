@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from compass.engagement import Engagement, Task
+from fundapod.engagement import Engagement, Task
 
 # Section key → list of header substrings (case-insensitive). First match wins.
 _SECTION_PATTERNS: dict[str, list[str]] = {

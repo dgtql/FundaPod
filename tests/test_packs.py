@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from compass.packs import Pack, PackWorkflow, get_pack, list_packs
+from fundapod.packs import Pack, PackWorkflow, get_pack, list_packs
 
 
 def test_buffett_pack_discovered() -> None:
@@ -29,7 +29,7 @@ def test_buffett_pack_has_expected_shape() -> None:
 
 def test_pack_workflow_commands_resolve_to_real_templates() -> None:
     """Every workflow's ``command`` must be a real planner template."""
-    from compass.planner import list_templates
+    from fundapod.planner import list_templates
     templates = set(list_templates())
     for pack in list_packs():
         for wf in pack.workflows:
@@ -39,8 +39,8 @@ def test_pack_workflow_commands_resolve_to_real_templates() -> None:
 
 
 def test_pack_skills_are_loadable() -> None:
-    """Every skill named in a pack must load through compass.skills."""
-    from compass.skills import load_skill
+    """Every skill named in a pack must load through fundapod.skills."""
+    from fundapod.skills import load_skill
     for pack in list_packs():
         for slug in pack.skills:
             spec = load_skill(slug)

@@ -7,9 +7,9 @@ import re
 from datetime import date
 from typing import Any
 
-from compass.agent_helper import run_agent_skill
-from compass.engagement import Engagement, Task
-from compass.skills import load_skill
+from fundapod.agent_helper import run_agent_skill
+from fundapod.engagement import Engagement, Task
+from fundapod.skills import load_skill
 
 
 def _slugify(text: str, max_len: int = 50) -> str:

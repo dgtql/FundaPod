@@ -1,11 +1,11 @@
 """Task dispatcher — runs the tasks in an engagement's ``tasks.json``.
 
 The dispatcher is intentionally small: walk the task list in dependency
-order, call each task's skill via :mod:`compass.skills`, update the task's
+order, call each task's skill via :mod:`fundapod.skills`, update the task's
 status, and persist ``tasks.json`` after each transition so a watching
 UI sees live progress.
 
-It does not plan — the planner (``compass.planner``) emits ``tasks.json``;
+It does not plan — the planner (``fundapod.planner``) emits ``tasks.json``;
 the dispatcher executes it.
 """
 
@@ -16,8 +16,8 @@ import traceback
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from compass.engagement import Engagement, Task
-from compass.skills import import_run_function, load_skill
+from fundapod.engagement import Engagement, Task
+from fundapod.skills import import_run_function, load_skill
 
 
 async def run_engagement(
@@ -137,7 +137,7 @@ async def _run_one_task(
             # SKILL.md only — drive via the universal runner. Frontmatter
             # ``needs:`` / ``output:`` tell us what artifacts to surface and
             # where the agent writes.
-            from compass.agent_helper import run_agent_skill_default
+            from fundapod.agent_helper import run_agent_skill_default
             result = await run_agent_skill_default(
                 spec=spec, engagement=engagement, task=task, on_event=_tagged_on_event,
             )

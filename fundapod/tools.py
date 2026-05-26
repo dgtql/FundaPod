@@ -26,7 +26,7 @@ from typing import Any, Awaitable, Callable
 
 from claude_agent_sdk import HookContext, PreToolUseHookInput
 
-from compass.engagement import Engagement
+from fundapod.engagement import Engagement
 
 HookFn = Callable[
     [PreToolUseHookInput | dict[str, Any], str | None, HookContext],

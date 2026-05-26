@@ -30,8 +30,8 @@ from claude_agent_sdk import (
     query,
 )
 
-from compass.analysts import DATA_ENGINEER_SLUG, get_analyst, list_analysts
-from compass.chats import Session
+from fundapod.analysts import DATA_ENGINEER_SLUG, get_analyst, list_analysts
+from fundapod.chats import Session
 
 DEFAULT_MODEL = "claude-sonnet-4-6"
 

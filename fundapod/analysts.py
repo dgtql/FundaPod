@@ -202,7 +202,7 @@ def create_analyst(
       with a numeric suffix).
     * ``sector`` is **optional** — pass ``None`` or an empty string for a
       generalist analyst (no specialty). When provided it must match one
-      of the GICS sectors (``compass.universe.GICS_SECTORS``).
+      of the GICS sectors (``fundapod.universe.GICS_SECTORS``).
     * ``coverage`` tickers must exist in the universe seed when
       ``validate_coverage=True`` (default).
     * ``title`` defaults to ``"Analyst · <sector>"`` when sector is set,
@@ -211,7 +211,7 @@ def create_analyst(
       pack-aware fields. When hiring from a pack the caller passes the
       pack's values through. Hand-rolled analysts leave them as defaults.
     """
-    from compass.universe import GICS_SECTORS, load_universe
+    from fundapod.universe import GICS_SECTORS, load_universe
 
     nm = (name or "").strip()
     if not nm:
@@ -234,7 +234,7 @@ def create_analyst(
             universe = load_universe()
             if universe is None:
                 raise RuntimeError(
-                    "universe seed missing — run `compass refresh-universe` first."
+                    "universe seed missing — run `fundapod refresh-universe` first."
                 )
             valid = {t.ticker for t in universe.tickers}
             unknown = [t for t in coverage_clean if t not in valid]
@@ -318,7 +318,7 @@ def update_analyst(
     this endpoint (the slug is the stable handle for engagement folders;
     avatar is auto-derived).
     """
-    from compass.universe import GICS_SECTORS, load_universe
+    from fundapod.universe import GICS_SECTORS, load_universe
 
     roster = load_roster(path=path)
     a = next((x for x in roster.analysts if x.slug == slug), None)
@@ -371,7 +371,7 @@ def update_analyst_coverage(
     validate: bool = True,
 ) -> Analyst:
     """Replace the analyst's coverage list. Validates against the universe."""
-    from compass.universe import load_universe
+    from fundapod.universe import load_universe
 
     upper = [c.strip().upper() for c in coverage if (c or "").strip()]
     if validate and upper:
@@ -404,7 +404,7 @@ def hire_data_engineer(*, path: Path | None = None) -> tuple[Analyst, bool]:
     returns it with ``created=False``. The DE is a role, not a persona —
     no sector, no coverage, no pack. The chat surface special-cases
     ``slug == "data-engineer"`` to inject the curated system prompt
-    (see ``compass.llm``), so this record's persona field stays empty.
+    (see ``fundapod.llm``), so this record's persona field stays empty.
     """
     roster = load_roster(path=path)
     existing = next(

@@ -1,8 +1,8 @@
 """fetch-wikipedia-overview — Wikipedia plain-text extract for the engagement ticker.
 
-Resolves the ticker against ``compass.universe`` to get the canonical
+Resolves the ticker against ``fundapod.universe`` to get the canonical
 company name, then reuses the Wikipedia fetcher from
-:mod:`compass.distill` (which has the right User-Agent + redirect
+:mod:`fundapod.distill` (which has the right User-Agent + redirect
 handling already). Writes Markdown with a small YAML-ish header.
 """
 
@@ -12,9 +12,9 @@ import re
 from datetime import date
 from typing import Any
 
-from compass.distill import fetch_wikipedia_extract
-from compass.engagement import Engagement, Task
-from compass.universe import load_universe
+from fundapod.distill import fetch_wikipedia_extract
+from fundapod.engagement import Engagement, Task
+from fundapod.universe import load_universe
 
 
 def _resolve_company_name(ticker: str) -> tuple[str, str | None]:

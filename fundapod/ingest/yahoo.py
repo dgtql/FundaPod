@@ -18,7 +18,7 @@ from typing import Any
 
 import yfinance as yf
 
-from compass.ingest.base import Document, Source
+from fundapod.ingest.base import Document, Source
 
 
 class YahooSource(Source):

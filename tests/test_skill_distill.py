@@ -18,7 +18,7 @@ from fastapi.testclient import TestClient
 
 @pytest.fixture
 def client() -> TestClient:
-    from compass.api import app
+    from fundapod.api import app
     return TestClient(app)
 
 
@@ -29,7 +29,7 @@ def client() -> TestClient:
 
 def test_wiki_extract_parses_action_api_response(monkeypatch: pytest.MonkeyPatch) -> None:
     """Plain-text extract is returned when the page exists."""
-    from compass import distill
+    from fundapod import distill
 
     class FakeResp:
         def raise_for_status(self): pass
@@ -42,7 +42,7 @@ def test_wiki_extract_parses_action_api_response(monkeypatch: pytest.MonkeyPatch
 
 
 def test_wiki_missing_page_returns_none(monkeypatch: pytest.MonkeyPatch) -> None:
-    from compass import distill
+    from fundapod import distill
 
     class FakeResp:
         def raise_for_status(self): pass
@@ -55,7 +55,7 @@ def test_wiki_missing_page_returns_none(monkeypatch: pytest.MonkeyPatch) -> None
 
 
 def test_wiki_network_failure_returns_none(monkeypatch: pytest.MonkeyPatch) -> None:
-    from compass import distill
+    from fundapod import distill
 
     def boom(*a, **kw):
         raise distill.requests.ConnectionError("nope")
@@ -65,7 +65,7 @@ def test_wiki_network_failure_returns_none(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 def test_wiki_empty_name_returns_none() -> None:
-    from compass.distill import fetch_wikipedia_extract
+    from fundapod.distill import fetch_wikipedia_extract
     assert fetch_wikipedia_extract("") is None
     assert fetch_wikipedia_extract("   ") is None
 
@@ -88,7 +88,7 @@ def test_distill_rejects_empty_name(client: TestClient) -> None:
 def test_distill_returns_404_when_wiki_missing(
     client: TestClient, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from compass import distill
+    from fundapod import distill
     monkeypatch.setattr(distill, "fetch_wikipedia_extract", lambda *a, **kw: None)
     res = client.post("/api/skills/distill", json={"name": "Not A Person", "slug": "fake"})
     assert res.status_code == 404
@@ -102,7 +102,7 @@ def test_distill_happy_path_returns_skill_md(
     Verifies the chain: validate → fetch wiki → load Buffett shape → SDK call →
     return content. Nothing is written to disk.
     """
-    from compass import distill
+    from fundapod import distill
 
     monkeypatch.setattr(
         distill, "fetch_wikipedia_extract",
@@ -149,7 +149,7 @@ def test_distill_sdk_returns_empty_surface_as_503(
     client: TestClient, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """If the SDK call returns blank, surface a 503 so the UI can react."""
-    from compass import distill
+    from fundapod import distill
     monkeypatch.setattr(
         distill, "fetch_wikipedia_extract",
         lambda name, **kw: "Lots of wiki content here.",
@@ -166,8 +166,8 @@ def test_distill_does_not_write_to_disk(
     client: TestClient, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A distill call must not create skills/<slug>/ — the user reviews first."""
-    from compass import distill
-    from compass.skills import SKILLS_DIR
+    from fundapod import distill
+    from fundapod.skills import SKILLS_DIR
 
     monkeypatch.setattr(
         distill, "fetch_wikipedia_extract",
@@ -198,7 +198,7 @@ def test_distill_stream_emits_staged_events(
     client: TestClient, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """SSE stream emits wiki_start → wiki_done → author_start → say → author_done → done."""
-    from compass import distill
+    from fundapod import distill
 
     monkeypatch.setattr(
         distill, "fetch_wikipedia_extract",
@@ -242,7 +242,7 @@ def test_distill_stream_emits_staged_events(
 def test_distill_stream_emits_error_when_wiki_missing(
     client: TestClient, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from compass import distill
+    from fundapod import distill
     monkeypatch.setattr(distill, "fetch_wikipedia_extract", lambda *a, **kw: None)
 
     with client.stream(
