@@ -192,6 +192,21 @@ FundaPod 内置三个可立即雇佣的投资人物包：
 
 您也可以从一位公众人物的 Wikipedia 页面蒸馏一个新人物 —— FundaPod 会以内置的巴菲特技能作为模板，让 Claude 写出剩下的内容。把输出视作起点，之后亲手打磨。
 
+## 引用
+
+如果您在研究中使用了 FundaPod，请引用我们的论文：
+
+📄 **论文：** [arXiv:2605.27864](https://arxiv.org/abs/2605.27864)
+
+```bibtex
+@article{zhu2026fundapod,
+  title={FundaPod: A Multi-Persona Agent Pod Platform with Knowledge Graph Memory for AI-Assisted Fundamental Investment Research},
+  author={Zhu, Di and Chen, Zihan and others},
+  journal={arXiv preprint arXiv:2605.27864},
+  year={2026}
+}
+```
+
 ## 许可证
 
 [PolyForm Noncommercial 1.0.0](LICENSE)。可免费用于**个人项目、研究、教育及其他非商业用途**，可修改和分享。**不允许商业使用**，如需商业授权，请通过仓库联系信息联系我们。

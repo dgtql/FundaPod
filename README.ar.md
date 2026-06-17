@@ -198,6 +198,21 @@ fundapod universe --sector Technology   # تصفح كتالوج الأسهم ا�
 
 يمكنك أيضًا تقطير شخصية جديدة من صفحة ويكيبيديا لشخصية عامة — يستخدم FundaPod مهارة بافيت المضمّنة كقالب للشكل ويطلب من Claude كتابة الباقي. تعامل مع الناتج كنقطة بداية، ثم نقّحه يدويًا.
 
+## الاقتباس
+
+إذا استخدمت FundaPod في أبحاثك، فيُرجى الاستشهاد بورقتنا البحثية:
+
+📄 **الورقة البحثية:** [arXiv:2605.27864](https://arxiv.org/abs/2605.27864)
+
+```bibtex
+@article{zhu2026fundapod,
+  title={FundaPod: A Multi-Persona Agent Pod Platform with Knowledge Graph Memory for AI-Assisted Fundamental Investment Research},
+  author={Zhu, Di and Chen, Zihan and others},
+  journal={arXiv preprint arXiv:2605.27864},
+  year={2026}
+}
+```
+
 ## الترخيص
 
 [PolyForm Noncommercial 1.0.0](LICENSE). مجاني للاستخدام والتعديل والمشاركة لـ **المشاريع الشخصية والأبحاث والتعليم والأغراض غير التجارية الأخرى**. **الاستخدام التجاري غير مسموح** بدون ترخيص منفصل — تواصل معنا لمناقشة ذلك.

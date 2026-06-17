@@ -207,6 +207,21 @@ FundaPod ships with three bundled investor personas you can hire immediately:
 
 You can also distill a new persona from a public figure's Wikipedia page — FundaPod uses the bundled Buffett skill as a shape template and asks Claude to write the rest. Treat the output as a starting point, then refine by hand.
 
+## Citation
+
+If you use FundaPod in your research, please cite our paper:
+
+📄 **Paper:** [arXiv:2605.27864](https://arxiv.org/abs/2605.27864)
+
+```bibtex
+@article{zhu2026fundapod,
+  title={FundaPod: A Multi-Persona Agent Pod Platform with Knowledge Graph Memory for AI-Assisted Fundamental Investment Research},
+  author={Zhu, Di and Chen, Zihan and others},
+  journal={arXiv preprint arXiv:2605.27864},
+  year={2026}
+}
+```
+
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE). Free to use, modify, and share for **personal projects, research, education, and other noncommercial purposes**. **Commercial use is not permitted** without a separate license — reach out if you'd like to discuss one.
